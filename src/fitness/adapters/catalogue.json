@@ -1,0 +1,7 @@
+[
+  {"id": "push_up", "name": "Push-up", "muscle_group": "chest", "equipment": "none"},
+  {"id": "bodyweight_squat", "name": "Bodyweight squat", "muscle_group": "legs", "equipment": "none"},
+  {"id": "crunch", "name": "Crunch", "muscle_group": "core", "equipment": "none"},
+  {"id": "dumbbell_row", "name": "Dumbbell row", "muscle_group": "back", "equipment": "dumbbell"},
+  {"id": "barbell_squat", "name": "Barbell squat", "muscle_group": "legs", "equipment": "barbell"}
+]

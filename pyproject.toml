@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-fitness-agent"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "langchain==1.5.2",
+    "langchain-google-genai==4.5.3",
+    "pydantic==2.14.4",
+    "streamlit==1.67.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "cohesion==1.2.0",
+    "import-linter==2.17",
+    "pylint==4.1.5",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"fitness.adapters" = ["catalogue.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.importlinter]
+root_package = "fitness"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Core stays free of frameworks and outer layers"
+type = "forbidden"
+source_modules = ["fitness.domain", "fitness.application"]
+forbidden_modules = ["langchain", "langchain_core", "streamlit", "sqlite3", "fitness.adapters", "fitness.ui", "fitness.bootstrap"]
+
+[[tool.importlinter.contracts]]
+name = "Domain does not depend on application"
+type = "forbidden"
+source_modules = ["fitness.domain"]
+forbidden_modules = ["fitness.application"]
+
+[[tool.importlinter.contracts]]
+name = "UI never imports adapters directly"
+type = "forbidden"
+source_modules = ["fitness.ui"]
+forbidden_modules = ["fitness.adapters"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Only the LangChain adapter imports LangChain"
+type = "forbidden"
+source_modules = ["fitness"]
+forbidden_modules = ["langchain", "langchain_core", "langchain_google_genai", "langgraph"]
+allow_indirect_imports = true
+ignore_imports = ["fitness.adapters.langchain_generator -> *"]
+unmatched_ignore_imports_alerting = "none"
