@@ -16,14 +16,14 @@ You build the part of the app that makes decisions: the rules, the checks, the e
 
 ## A1. Rules (`domain/adaptation.py`, spec §6)
 After feedback, these rules decide what happens to each exercise.
-- [ ] Write four rules. They are checked in this order, and the first one that fits wins:
+- [x] Write four rules. They are checked in this order, and the first one that fits wins:
   - pain → **replace**: the exercise is removed and a substitute is chosen
   - fewer sets done than planned, or effort 9 to 10 → **deload**: one set fewer, never below 1
   - all sets done and effort 1 to 6 → **progress**: one rep more, never above 30
   - otherwise → **hold**: no change
-- [ ] An exercise without feedback gets hold.
-- [ ] An exercise rated twice uses the worst values, so "easy" plus "hard" counts as hard.
-- [ ] Write tests for every rule and its edges: effort 6 vs 7, effort 8 vs 9, deload at 1 set, progress at 30 reps.
+- [x] An exercise without feedback gets hold.
+- [x] An exercise rated twice uses the worst values, so "easy" plus "hard" counts as hard.
+- [x] Write tests for every rule and its edges: effort 6 vs 7, effort 8 vs 9, deload at 1 set, progress at 30 reps.
 - Pattern: **Strategy**. Each rule is its own class. A new rule means a new class, and the old rules stay untouched.
 - [ ] Merge, then tell B.
 
