@@ -29,11 +29,11 @@ After feedback, these rules decide what happens to each exercise.
 
 ## A2. Checks (`domain/checks.py`, spec §7)
 Every new plan is inspected before it is saved, because the LLM can make mistakes.
-- [ ] **Known exercise:** every exercise in the plan exists in the list. This catches invented exercises.
-- [ ] **Equipment:** the user owns what each exercise needs. `none` is always fine.
-- [ ] **Targets:** the plan carries out the rules' decisions exactly and contains no exercise the user is no longer allowed (for example one that caused pain).
-- [ ] When a check fails, it returns a clear message. The message goes back to the LLM so it can fix the plan on the next try.
-- [ ] Write tests: each check catches its own problem and lets a good plan through, and the chain stops at the first problem.
+- [x] **Known exercise:** every exercise in the plan exists in the list. This catches invented exercises.
+- [x] **Equipment:** the user owns what each exercise needs. `none` is always fine.
+- [x] **Targets:** the plan carries out the rules' decisions exactly and contains no exercise the user is no longer allowed (for example one that caused pain).
+- [x] When a check fails, it returns a clear message. The message goes back to the LLM so it can fix the plan on the next try.
+- [x] Write tests: each check catches its own problem and lets a good plan through, and the chain stops at the first problem.
 - Patterns: **Chain of Responsibility**, because each check passes the plan on to the next. **Template Method**, because `run` calls each check's own `violation`.
 - [ ] Merge, then tell B. B can now build the wiring (`bootstrap.py`).
 
