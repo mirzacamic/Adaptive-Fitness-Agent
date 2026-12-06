@@ -2,11 +2,96 @@
 
 A local web app that writes a personal workout plan and adapts it after every training session. The user enters a profile and gets a plan; after training, they rate each exercise. Fixed rules decide what changes: one rep more, one set fewer, or a replacement after pain. An LLM (Gemini, through LangChain) picks the exercises within those limits, and the code checks its answer before it is saved. A university project for Design Patterns UE at TU Graz. The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## Architecture
+
+The code is split into layers. Each layer uses only the ones listed in its row:
+
+| Package | Contains | Uses |
+|---|---|---|
+| `domain` | the data types (`models.py`), the interfaces to the outside world (`ports.py`), the adaptation rules, the plan checks and the exercise catalogue | nothing of ours; Pydantic and the standard library |
+| `application` | `TrainingService`, the coordinator the screens talk to | `domain` |
+| `adapters` | the SQLite database, the fake generator and the LangChain generator | `domain` |
+| `ui` | the Streamlit screens | a ready `TrainingService` from `bootstrap`; never `adapters` |
+| `bootstrap.py` | the only place that creates the concrete classes and connects them | everything |
+
+The core (`domain` and `application`) never imports LangChain, Streamlit, SQLite or the adapters. Four import rules in `pyproject.toml` enforce this, and CI checks them on every change with `lint-imports`.
+
+## Design patterns
+
+The core idea is *the LLM proposes, the code decides*: fixed rules decide how the training changes, the LLM picks exercises within those limits, and its answer is checked before it is saved. Four patterns carry this idea, each for one concrete problem. The class and sequence diagrams are in [ARCHITECTURE.md §10](ARCHITECTURE.md#10-design).
+
+| Pattern | Problem it solves | Where | Built |
+|---|---|---|---|
+| Strategy | How the training changes depends on the feedback, and a new rule should not touch the old ones | `domain/adaptation.py` | yes (A1) |
+| Chain of Responsibility | The LLM's plan is untrusted and needs several independent checks | `domain/checks.py` | yes (A2) |
+| Adapter | The core must not depend on LangChain, its types or its exceptions | the interface `PlanGenerator` in `domain/ports.py`; the adapter `adapters/langchain_generator.py` | the interface; the adapter comes with B5 |
+| Repository | The core must not know SQL | the interface `TrainingRepository` in `domain/ports.py`; `adapters/sqlite_repository.py` | the interface; the SQLite class comes with B1 |
+
+`PlanCheck.run` is also a small Template Method, explained with the Chain of Responsibility below.
+
+### Strategy: the adaptation rules
+
+After a training session, every exercise in the plan gets one decision. Each rule is its own class with two methods: `matches` says whether the rule applies to the feedback, and `target` says what the exercise becomes. `AdaptationPolicy` holds the rules in a fixed order, and the first one that matches decides:
+
+| Order | Rule | Applies when | Result |
+|---|---|---|---|
+| 1 | `Replace` | pain reported | the exercise is removed, and the LLM picks a substitute |
+| 2 | `Deload` | fewer sets done than planned, or effort 9 or 10 | one set fewer, at least 1 |
+| 3 | `Progress` | all sets done and effort 6 or less | one rep more, at most 30 |
+| 4 | `Hold` | always | no change |
+
+An exercise rated twice counts with its worst values, and an exercise without a rating holds. The thresholds are project defaults, not training advice.
+
+- **Why not if/else?** A new rule is a new class, added to the list in `bootstrap.py`. The existing rules and the policy stay untouched.
+- **Limit:** a rule that needs a new kind of decision also changes `Decision` in `models.py`.
+
+### Chain of Responsibility: the plan checks
+
+Every new plan passes three checks before it is saved:
+
+1. `KnownExerciseCheck`: every exercise exists in the catalogue. This catches exercises the LLM invented.
+2. `EquipmentCheck`: the user owns the equipment every exercise needs.
+3. `TargetCheck`: the plan carries out the rules' decisions exactly, and contains no exercise that caused pain.
+
+Each check holds the next one. If it finds a problem, it stops the chain and returns a message that names every problem of its kind. `TrainingService` sends that message back to the generator, which gets up to 3 attempts. If the check finds nothing, it passes the plan on.
+
+**Template Method:** the common procedure, `run` (check, then stop or pass on), is written once in the abstract base class `PlanCheck`. Each check fills in only its own step, `violation`.
+
+- **Isn't "first match wins" in the Strategy also a chain?** It depends on who decides. Each check knows its successor and decides itself whether to stop or to pass the plan on. The rules do not know each other; the policy picks one.
+- **Scalability:** a new check is a new class plus one line in `bootstrap.py`. This is our scalability experiment (`SessionCountCheck`).
+
+### Adapter: the plan generator
+
+`TrainingService` asks for plans through the interface `PlanGenerator`: `generate(request)` returns a `WorkoutPlan` or raises `GenerationFailed`. `LangChainPlanGenerator` adapts the LangChain agent to this interface. It builds the agent, asks Gemini, and turns every library error into `GenerationFailed`. It is the only file that imports LangChain, and an import rule checks this.
+
+`FakePlanGenerator` implements the same interface without an LLM, so the app and the tests run without an API key. It adapts nothing: it is a second implementation of the interface.
+
+- **LangChain already abstracts the providers. Why another layer?** LangChain abstracts the models. Our interface keeps the whole library out of the core, including its exceptions, and allows an offline implementation.
+
+### Repository: the database
+
+`TrainingService` saves and loads the profile, the plans and the feedback through the interface `TrainingRepository`. `SqliteRepository` implements it with SQLite. The tests use a small in-memory stand-in written by hand.
+
+- **Is it a Gang of Four pattern?** No. It comes from Martin Fowler's *Patterns of Enterprise Application Architecture*.
+
+### Why no more patterns
+
+Each pattern above solves a problem we can name, and we add none without one. `TrainingService` is a plain coordinator: it makes no decisions of its own, because the rules and the checks make them. This keeps it from turning into a God Object. `bootstrap.py` is the only place that creates the concrete classes and picks the fake or the LLM generator.
+
+## Changes since the proposal
+
+| Proposal | Now | Why |
+|---|---|---|
+| CI on GitLab | CI on GitHub Actions | The repository is on GitHub. |
+| "The agent evaluates user feedback and training history to suggest adjustments" | Fixed rules evaluate the feedback (Strategy). The agent writes each plan within the rules' decisions: it composes the first plan and picks substitutes. The checks inspect its answer before it is saved. | *The LLM proposes, the code decides*: the rules are deterministic and tested, and the LLM's answer is untrusted, so it is checked. |
+| Adjustments to "intensity, volume, or exercise selection" | Volume (sets and reps) and exercise selection. Weights are not modelled, so intensity does not change. | *Open: the authors add the reason.* |
+| – | Added: an offline mode with a fake generator | Tests and examiners need no API key. |
+
 ## Status
 
 Updated 6.12.2026.
 
-**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService` (79 tests, CI green on every pull request). Nothing of B's part (database, generators, wiring, screens, LangChain agent) is on GitHub yet, and the graded documentation and metrics have not started.
+**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService` (79 tests, CI green on every pull request). Nothing of B's part (database, generators, wiring, screens, LangChain agent) is on GitHub yet. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
 
 **Next.** Merge A4, then B wires everything together (B1 to B3). Then the end-to-end test, the screens (B4) and the LangChain agent (B5). Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
 
@@ -28,18 +113,18 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 7 | Strictly modular: no single script, no spaghetti code, no God Objects | slides | all | **Done** so far: the import rules run in CI |
 | 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic is unit-tested with nothing patched; the end-to-end test and the LLM stand-in test are open |
 | | **Documentation** | | | |
-| 9 | Design patterns and their use cases written down | slides, spec | A5 | **Partly**: in `ARCHITECTURE.md` §11, not yet in this README |
+| 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B1 and B5 build the two classes it marks as coming |
 | 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the diagrams generated from the code are open |
 | 11 | How to install, start and use the program; fake mode needs no API key | slides, spec | B | **Open** |
 | 12 | All foreign resources stated: libraries, tools, services | slides, spec | B | **Open** |
-| 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Open** |
+| 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Partly**: [Changes since the proposal](#changes-since-the-proposal); the reason for leaving out weights is missing |
 | 14 | AI use cited, with its use cases | slides | both | **Partly**: `AI_USAGE.md` has a row per task; the "Changed by human" column is empty |
 | 15 | AI Usage Card in the repository | slides, spec | both | **Open** |
 | | **Metrics** (measured, never estimated; spec §12) | | | |
 | 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Open**: done last |
 | 17 | Documentation: the generated diagrams compared with the spec | slides | B | **Open** |
 | 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (6.12.2026); the final report is open |
-| 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Open**: the tools work |
+| 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Partly**: the script is ready and cross-checked; the final numbers once B's packages exist |
 | 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Open**: the tool works |
 | 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Open**: needs a Gemini key and quota |
 | | **Definition of done** (spec §14) | | | |
@@ -60,8 +145,8 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A1 Rules (Strategy) | A | **Done**, PR #1 |
 | A2 Checks (Chain of Responsibility, Template Method) | A | **Done**, PR #1 |
 | A3 Exercise list | A | **Done**, PR #2 |
-| A4 `TrainingService` | A | **Done** on branch `a4-training-service`; the pull request is open |
-| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Open** |
+| A4 `TrainingService` | A | **Done** on branch `a4-training-service`, not merged yet |
+| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done on branch `a5-patterns-and-coupling`; the reason for leaving out weights and the metric reports are open |
 | B1 SQLite repository | B | **Open**: not on GitHub yet |
 | B2 Fake generator | B | **Open**: not on GitHub yet |
 | B3 Wiring (`bootstrap.py`) | B | **Open**: can start once A4 is merged |
@@ -104,3 +189,7 @@ The adaptation rules (`domain/adaptation.py`) and the plan checks (`domain/check
 ### 6.12.2026: A3 and A4 done, status tracking
 
 The exercise list has 31 exercises (merged, PR #2). `TrainingService` (A4) is built and tested on branch `a4-training-service`: 79 tests pass, with 100 % branch coverage of the logic and nothing patched. The sequence diagram in `ARCHITECTURE.md` now shows the order the service uses. This README now tracks the course requirements, and `CLAUDE.md` lists them for the AI. Next: merge A4, so B can wire everything together (B3).
+
+### 6.12.2026: Patterns, changes since the proposal, coupling script
+
+This README now explains the architecture, the four design patterns with the questions examiners are likely to ask, and the changes since the proposal. The reason for leaving out weights is still open. `scripts/coupling.py` counts incoming and outgoing dependencies and the instability of every package; its results agree with an independent count. The final numbers go into the README once B's packages exist.
