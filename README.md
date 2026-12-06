@@ -91,9 +91,9 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 
 Updated 7.12.2026.
 
-**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService`. Of B's part, the SQLite database (B1) is merged and the fake generator (B2) is in review; the wiring, the screens and the LangChain agent are open. 122 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
+**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService`. Of B's part, the SQLite database (B1) and the fake generator (B2) are merged, and the wiring (B3) is in review. With it, the app makes and adapts plans end to end, still without screens; the screens and the LangChain agent are open. 130 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
 
-**Next.** Merge B2, then B wires everything together (B3). Then the end-to-end test, the screens (B4) and the LangChain agent (B5). Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
+**Next.** Merge B3. Then the end-to-end test, the screens (B4) and the LangChain agent (B5). Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -109,9 +109,9 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 3 | Plan generation | slides, proposal | B2, B5 | **Partly**: the fake generator is done (B2); the LLM generator is open (B5) |
 | 4 | Adaptation mode: the user answers questions about the training | slides, proposal | B4 | **Open**: the feedback screen |
 | 5 | Dynamic adaptation of the plan to those answers | slides, proposal | A1, A2, A4 | **Done** in the logic; visible once B4 is done |
-| 6 | Training history stored locally (SQLite) | proposal | B1 | **Done**: `SqliteRepository` (B1); the app uses it once B3 wires it |
+| 6 | Training history stored locally (SQLite) | proposal | B1 | **Done**: `SqliteRepository` (B1), wired in `bootstrap.py` (B3) |
 | 7 | Strictly modular: no single script, no spaghetti code, no God Objects | slides | all | **Done** so far: the import rules run in CI |
-| 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database and the fake generator are tested with nothing patched; the end-to-end test and the LLM stand-in test are open |
+| 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database, the fake generator and the wiring are tested with nothing patched; the end-to-end test and the LLM stand-in test are open |
 | | **Documentation** | | | |
 | 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B5 builds the LangChain adapter it marks as coming |
 | 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the diagrams generated from the code are open |
@@ -148,16 +148,15 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A4 `TrainingService` | A | **Done**, PR #3 |
 | A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done, PR #4; the reason for leaving out weights and the metric reports are open |
 | B1 SQLite repository (Repository) | B | **Done**, PR #5 |
-| B2 Fake generator | B | **Done** on branch `b2-fake-generator`, PR #6 open |
-| B3 Wiring (`bootstrap.py`) | B | **Open**: next, once B2 is merged |
+| B2 Fake generator | B | **Done**, PR #6 |
+| B3 Wiring (`bootstrap.py`) | B | **Done** on branch `b3-wiring`, pull request open |
 | B4 Streamlit UI | B | **Open**: not on GitHub yet |
 | B5 LangChain generator (Gemini) | B | **Open**: not on GitHub yet |
-| End-to-end test: profile → plan → feedback → new plan | A, B | **Open**: after B3 |
+| End-to-end test: profile → plan → feedback → new plan | A, B | **Open**: once B3 is merged |
 | Final step: metrics, generated diagrams, README for examiners, AI Usage Card, fresh-clone test | A, B | **Open** |
 
 ### Open questions and risks
 
-- **Database location:** B decides. Suggestion: a `FITNESS_DB` setting, so tests can use a temporary file.
 - **Gemini quota:** `scripts/evaluate.py` needs many LLM calls (20 plans and 10 feedback cases, up to 3 attempts each), and by default a rate limit waits about 34 seconds per attempt. Check the quota early.
 - **The repository is public.** Never commit an API key. `docs/course-intro.pdf.pdf` holds the course slides with the staff's email addresses; consider removing it.
 - **Line endings:** pulling through Windows Git turns the merged files into CRLF. A `.gitattributes` file with `* text=auto eol=lf` would stop it.
@@ -197,3 +196,7 @@ This README now explains the architecture, the four design patterns with the que
 ### 7.12.2026: B1 and B2 done
 
 The SQLite database (B1, merged as PR #5) keeps the profile, every plan and every rating, each as one JSON row, and opens its own connection for every call, because Streamlit runs each rerun in another thread. The fake generator (B2, PR #6) writes plans by fixed rules from the exercise list: one exercise per muscle group, the user's own equipment before bodyweight exercises, and a substitute from the same muscle group after pain. Its plans pass the real checks for every equipment combination and 1 to 6 training days. 122 tests pass on Python 3.12 to 3.14, nothing patched. Next: B3 wires everything together.
+
+### 7.12.2026: B3 wiring
+
+`bootstrap.py` now builds the whole app: the exercise list, the SQLite database, the generator, the rules in their order, the check chain and `TrainingService`. Two environment variables choose what is built: `FITNESS_DB` is the database file (default `fitness.db` in the folder the app starts from), and `PLAN_GENERATOR` is `fake` (the default, no API key) or `langchain` (comes with B5). This settles the open question of where the database lives. The app switches on logging, so every attempt of `TrainingService` shows on the console. A test runs one round through the wired app: onboarding, feedback and a new plan, read back from the database. 130 tests pass. Next: merge B3, then the end-to-end test, the screens (B4) and the LangChain agent (B5).

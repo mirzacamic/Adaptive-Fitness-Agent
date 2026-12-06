@@ -16,7 +16,7 @@ Everything is written in **Python**, including the screens. **Streamlit** turns 
 ## Kickoff (together, about 15 minutes)
 - [x] Decide who is A and who is B. A's detailed to-do list is in `TODO_A.md`.
 - [x] Names for muscle groups and equipment: A decided them; they are listed in `TODO_A.md` (A0). B's code reads them from the exercise list and never types them in.
-- [ ] Where the database file lives: B decides. Suggestion: a setting `FITNESS_DB`, so tests can use a temporary file.
+- [x] Where the database file lives: B decided. The setting `FITNESS_DB`, default `fitness.db` in the folder the app starts from; tests use a temporary file.
 
 ## A: logic
 1. [x] **Rules** (`domain/adaptation.py`): the four rules above, plus the code that picks the first rule that fits each exercise.
@@ -27,7 +27,7 @@ Everything is written in **Python**, including the screens. **Streamlit** turns 
 ## B: outside world
 1. [x] **Database** (`adapters/sqlite_repository.py`): saves and loads the profile, plans and feedback in SQLite.
 2. [x] **Fake generator** (`adapters/fake_generator.py`): makes valid plans without the LLM, so tests and the examiners need no API key.
-3. [ ] **Wiring** (`bootstrap.py`): the one place that puts all the pieces together and picks fake or real LLM. **Wait until A's rules and checks are merged.**
+3. [x] **Wiring** (`bootstrap.py`): the one place that puts all the pieces together and picks fake or real LLM. **Wait until A's rules and checks are merged.**
 4. [ ] **UI** (`ui/app.py`): the Streamlit screens for onboarding, the current plan, the feedback form and the history.
 5. [ ] **Real LLM generator** (`adapters/langchain_generator.py`): asks Gemini through LangChain to write the plan. Try it once with a real API key, all the way through the app.
 
