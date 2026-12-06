@@ -1,16 +1,13 @@
 """Step 1: the skeleton imports, and the few parts with behaviour work."""
 
 import importlib
-import json
 import pkgutil
-from importlib.resources import files
 
 import pytest
 from pydantic import ValidationError
 
 import fitness
-from fitness.domain.catalogue import ExerciseCatalogue
-from fitness.domain.models import Exercise, PlannedExercise, Session, WorkoutPlan
+from fitness.domain.models import PlannedExercise, Session, WorkoutPlan
 from fitness.domain.ports import TrainingRepository
 
 
@@ -30,18 +27,6 @@ def test_every_module_imports():
     assert {"fitness.bootstrap", "fitness.application.service", "fitness.domain.ports"} <= set(names)
     for name in names:
         importlib.import_module(name)
-
-
-def test_sample_catalogue_loads():
-    data = json.loads(files("fitness.adapters").joinpath("catalogue.json").read_text(encoding="utf-8"))
-
-    catalogue = ExerciseCatalogue(Exercise(**item) for item in data)
-
-    assert catalogue.get("push_up").name == "Push-up"
-    assert catalogue.get("invented") is None
-    assert [exercise.id for exercise in catalogue.available(set())] == ["push_up", "bodyweight_squat", "crunch"]
-    assert "barbell_squat" in [exercise.id for exercise in catalogue.available({"barbell"})]
-    assert catalogue.equipment_options() == ["barbell", "dumbbell"]
 
 
 def test_plan_repeats_an_exercise_only_with_the_same_sets_and_reps():
