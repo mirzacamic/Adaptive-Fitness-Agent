@@ -21,7 +21,7 @@ Everything is written in **Python**, including the screens. **Streamlit** turns 
 ## A: logic
 1. [x] **Rules** (`domain/adaptation.py`): the four rules above, plus the code that picks the first rule that fits each exercise.
 2. [x] **Checks** (`domain/checks.py`): the three plan inspections from step 3. Each one passes the plan on to the next. → **Tell B when this is merged.**
-3. [ ] **Exercise list** (`adapters/catalogue.json`): grow it from 5 to about 30 exercises.
+3. [x] **Exercise list** (`adapters/catalogue.json`): grow it from 5 to about 30 exercises.
 4. [ ] **TrainingService** (`application/service.py`): the coordinator. It takes the feedback, asks the rules, calls the generator, runs the checks, retries, and saves the result. The UI only talks to this class.
 
 ## B: outside world

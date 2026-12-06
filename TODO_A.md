@@ -38,10 +38,10 @@ Every new plan is inspected before it is saved, because the LLM can make mistake
 - [ ] Merge, then tell B. B can now build the wiring (`bootstrap.py`).
 
 ## A3. Exercise list (`adapters/catalogue.json`)
-- [ ] Grow the list from 5 to about 30 exercises, using the names from A0. Aim for about 5 per muscle group.
-- [ ] Give every muscle group at least 2 exercises with no equipment, so a substitute always exists.
-- [ ] Each exercise records only one piece of equipment, so pick exercises that need only one. For example, use a dumbbell floor press, not a dumbbell bench press (which also needs a bench).
-- [ ] Update the existing exercise-list test to the new list, and add a test that no exercise ID appears twice.
+- [x] Grow the list from 5 to about 30 exercises, using the names from A0. Aim for about 5 per muscle group.
+- [x] Give every muscle group at least 2 exercises with no equipment, so a substitute always exists.
+- [x] Each exercise records only one piece of equipment, so pick exercises that need only one. For example, use a dumbbell floor press, not a dumbbell bench press (which also needs a bench).
+- [x] Update the existing exercise-list test to the new list, and add a test that no exercise ID appears twice.
 
 ## A4. TrainingService (`application/service.py`, spec §8)
 This is the coordinator. The UI only ever talks to this class.

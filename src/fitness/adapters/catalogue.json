@@ -1,7 +1,38 @@
 [
   {"id": "push_up", "name": "Push-up", "muscle_group": "chest", "equipment": "none"},
-  {"id": "bodyweight_squat", "name": "Bodyweight squat", "muscle_group": "legs", "equipment": "none"},
-  {"id": "crunch", "name": "Crunch", "muscle_group": "core", "equipment": "none"},
+  {"id": "wide_push_up", "name": "Wide push-up", "muscle_group": "chest", "equipment": "none"},
+  {"id": "dumbbell_floor_press", "name": "Dumbbell floor press", "muscle_group": "chest", "equipment": "dumbbell"},
+  {"id": "dumbbell_floor_fly", "name": "Dumbbell floor fly", "muscle_group": "chest", "equipment": "dumbbell"},
+  {"id": "kettlebell_floor_press", "name": "Kettlebell floor press", "muscle_group": "chest", "equipment": "kettlebell"},
+
+  {"id": "superman", "name": "Superman", "muscle_group": "back", "equipment": "none"},
+  {"id": "reverse_snow_angel", "name": "Reverse snow angel", "muscle_group": "back", "equipment": "none"},
   {"id": "dumbbell_row", "name": "Dumbbell row", "muscle_group": "back", "equipment": "dumbbell"},
-  {"id": "barbell_squat", "name": "Barbell squat", "muscle_group": "legs", "equipment": "barbell"}
+  {"id": "barbell_row", "name": "Barbell row", "muscle_group": "back", "equipment": "barbell"},
+  {"id": "kettlebell_row", "name": "Kettlebell row", "muscle_group": "back", "equipment": "kettlebell"},
+  {"id": "pull_up", "name": "Pull-up", "muscle_group": "back", "equipment": "pull_up_bar"},
+
+  {"id": "bodyweight_squat", "name": "Bodyweight squat", "muscle_group": "legs", "equipment": "none"},
+  {"id": "lunge", "name": "Lunge", "muscle_group": "legs", "equipment": "none"},
+  {"id": "dumbbell_romanian_deadlift", "name": "Dumbbell Romanian deadlift", "muscle_group": "legs", "equipment": "dumbbell"},
+  {"id": "barbell_deadlift", "name": "Barbell deadlift", "muscle_group": "legs", "equipment": "barbell"},
+  {"id": "kettlebell_goblet_squat", "name": "Kettlebell goblet squat", "muscle_group": "legs", "equipment": "kettlebell"},
+
+  {"id": "pike_push_up", "name": "Pike push-up", "muscle_group": "shoulders", "equipment": "none"},
+  {"id": "prone_y_raise", "name": "Prone Y raise", "muscle_group": "shoulders", "equipment": "none"},
+  {"id": "dumbbell_shoulder_press", "name": "Dumbbell shoulder press", "muscle_group": "shoulders", "equipment": "dumbbell"},
+  {"id": "dumbbell_lateral_raise", "name": "Dumbbell lateral raise", "muscle_group": "shoulders", "equipment": "dumbbell"},
+  {"id": "kettlebell_press", "name": "Kettlebell press", "muscle_group": "shoulders", "equipment": "kettlebell"},
+
+  {"id": "diamond_push_up", "name": "Diamond push-up", "muscle_group": "arms", "equipment": "none"},
+  {"id": "floor_triceps_dip", "name": "Floor triceps dip", "muscle_group": "arms", "equipment": "none"},
+  {"id": "dumbbell_curl", "name": "Dumbbell curl", "muscle_group": "arms", "equipment": "dumbbell"},
+  {"id": "barbell_curl", "name": "Barbell curl", "muscle_group": "arms", "equipment": "barbell"},
+  {"id": "chin_up", "name": "Chin-up", "muscle_group": "arms", "equipment": "pull_up_bar"},
+
+  {"id": "crunch", "name": "Crunch", "muscle_group": "core", "equipment": "none"},
+  {"id": "dead_bug", "name": "Dead bug", "muscle_group": "core", "equipment": "none"},
+  {"id": "barbell_rollout", "name": "Barbell rollout", "muscle_group": "core", "equipment": "barbell"},
+  {"id": "kettlebell_russian_twist", "name": "Kettlebell Russian twist", "muscle_group": "core", "equipment": "kettlebell"},
+  {"id": "hanging_knee_raise", "name": "Hanging knee raise", "muscle_group": "core", "equipment": "pull_up_bar"}
 ]
