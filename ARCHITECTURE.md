@@ -255,10 +255,10 @@ Do **not** add `SessionCountCheck` yet. It is used later to measure extensibilit
 
 ## 8. Service (`application/service.py`)
 
-`TrainingService(repository, generator, policy, check_chain, max_attempts=3)`
+`TrainingService(repository, generator, policy, check_chain, max_attempts=3)`; `max_attempts` below 1 raises `ValueError`.
 
 - `onboard(profile)`: build a request, generate, then save the profile. A profile saved before a rejected plan would no longer fit the old plan.
-- `submit_feedback(items)`: save feedback; compute targets from the latest plan; a target for an excluded exercise becomes `REPLACE`; generate.
+- `submit_feedback(items)`: without a profile and plan, raise `RuntimeError` and save nothing; save feedback; compute targets from the latest plan; a target for an excluded exercise becomes `REPLACE`; generate.
 - Both set `excluded` to every exercise ever reported painful, and return the new plan.
 - Private generate loop: call the generator, run the checks. A violation and `GenerationFailed` both count as a failed attempt: copy the request with `rejection` set and retry. On success, save and return. After the last attempt raise `PlanRejected` and keep the old plan.
 - Log the attempt number and violation for every attempt.
@@ -350,7 +350,7 @@ sequenceDiagram
 
     User->>UI: submit feedback
     UI->>Service: submit_feedback(items)
-    Service->>Repo: add_feedback, load_profile, latest_plan, all_feedback
+    Service->>Repo: load_profile, latest_plan, add_feedback, all_feedback
     Service->>Policy: targets(plan, items)
     Policy-->>Service: targets
     loop up to 3 attempts, until checks pass
