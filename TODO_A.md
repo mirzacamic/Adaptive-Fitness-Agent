@@ -45,13 +45,13 @@ Every new plan is inspected before it is saved, because the LLM can make mistake
 
 ## A4. TrainingService (`application/service.py`, spec §8)
 This is the coordinator. The UI only ever talks to this class.
-- [ ] `onboard(profile)`: make the first plan, and save the profile only after the plan is accepted.
-- [ ] `submit_feedback(items)`: save the feedback, ask the rules, then get a new plan.
-- [ ] Retry loop: the generator writes a plan, then the checks run. If either fails, try again with the reason, up to 3 times. After that, give up with `PlanRejected` and keep the old plan.
-- [ ] Never plan an exercise again once it has caused pain.
-- [ ] Log every attempt.
-- [ ] Write `profile()`, `current_plan()` and `history()` for the UI.
-- [ ] Test with small hand-written stand-ins (a fake database and a generator that follows a script), not a mocking library. The testability metric counts tests that patch code, and the goal is 0.
+- [x] `onboard(profile)`: make the first plan, and save the profile only after the plan is accepted.
+- [x] `submit_feedback(items)`: save the feedback, ask the rules, then get a new plan.
+- [x] Retry loop: the generator writes a plan, then the checks run. If either fails, try again with the reason, up to 3 times. After that, give up with `PlanRejected` and keep the old plan.
+- [x] Never plan an exercise again once it has caused pain.
+- [x] Log every attempt.
+- [x] Write `profile()`, `current_plan()` and `history()` for the UI.
+- [x] Test with small hand-written stand-ins (a fake database and a generator that follows a script), not a mocking library. The testability metric counts tests that patch code, and the goal is 0.
 - [ ] When B3 is merged, write the end-to-end test together with B: profile → plan → feedback → new plan.
 
 ## A5. Final step
