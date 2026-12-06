@@ -25,7 +25,7 @@ The core idea is *the LLM proposes, the code decides*: fixed rules decide how th
 | Strategy | How the training changes depends on the feedback, and a new rule should not touch the old ones | `domain/adaptation.py` | yes (A1) |
 | Chain of Responsibility | The LLM's plan is untrusted and needs several independent checks | `domain/checks.py` | yes (A2) |
 | Adapter | The core must not depend on LangChain, its types or its exceptions | the interface `PlanGenerator` in `domain/ports.py`; the adapter `adapters/langchain_generator.py` | the interface; the adapter comes with B5 |
-| Repository | The core must not know SQL | the interface `TrainingRepository` in `domain/ports.py`; `adapters/sqlite_repository.py` | the interface; the SQLite class comes with B1 |
+| Repository | The core must not know SQL | the interface `TrainingRepository` in `domain/ports.py`; `adapters/sqlite_repository.py` | yes (B1) |
 
 `PlanCheck.run` is also a small Template Method, explained with the Chain of Responsibility below.
 
@@ -89,11 +89,11 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 
 ## Status
 
-Updated 6.12.2026.
+Updated 7.12.2026.
 
-**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService` (79 tests, CI green on every pull request). Nothing of B's part (database, generators, wiring, screens, LangChain agent) is on GitHub yet. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
+**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService`. Of B's part, the SQLite database (B1) is merged and the fake generator (B2) is in review; the wiring, the screens and the LangChain agent are open. 122 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
 
-**Next.** Merge A4, then B wires everything together (B1 to B3). Then the end-to-end test, the screens (B4) and the LangChain agent (B5). Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
+**Next.** Merge B2, then B wires everything together (B3). Then the end-to-end test, the screens (B4) and the LangChain agent (B5). Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -106,14 +106,14 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | | **The app** (course Task 1, project 3) | | | |
 | 1 | An agentic AI system built with LangChain | slides, proposal | B5 | **Open** |
 | 2 | Onboarding: goal, experience, equipment, days per week | slides, proposal | A4, B4 | **Partly**: `TrainingService.onboard` done; the screen is open |
-| 3 | Plan generation | slides, proposal | B2, B5 | **Open**: fake generator and LLM generator |
+| 3 | Plan generation | slides, proposal | B2, B5 | **Partly**: the fake generator is done (B2); the LLM generator is open (B5) |
 | 4 | Adaptation mode: the user answers questions about the training | slides, proposal | B4 | **Open**: the feedback screen |
 | 5 | Dynamic adaptation of the plan to those answers | slides, proposal | A1, A2, A4 | **Done** in the logic; visible once B4 is done |
-| 6 | Training history stored locally (SQLite) | proposal | B1 | **Open** |
+| 6 | Training history stored locally (SQLite) | proposal | B1 | **Done**: `SqliteRepository` (B1); the app uses it once B3 wires it |
 | 7 | Strictly modular: no single script, no spaghetti code, no God Objects | slides | all | **Done** so far: the import rules run in CI |
-| 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic is unit-tested with nothing patched; the end-to-end test and the LLM stand-in test are open |
+| 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database and the fake generator are tested with nothing patched; the end-to-end test and the LLM stand-in test are open |
 | | **Documentation** | | | |
-| 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B1 and B5 build the two classes it marks as coming |
+| 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B5 builds the LangChain adapter it marks as coming |
 | 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the diagrams generated from the code are open |
 | 11 | How to install, start and use the program; fake mode needs no API key | slides, spec | B | **Open** |
 | 12 | All foreign resources stated: libraries, tools, services | slides, spec | B | **Open** |
@@ -145,14 +145,14 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A1 Rules (Strategy) | A | **Done**, PR #1 |
 | A2 Checks (Chain of Responsibility, Template Method) | A | **Done**, PR #1 |
 | A3 Exercise list | A | **Done**, PR #2 |
-| A4 `TrainingService` | A | **Done** on branch `a4-training-service`, not merged yet |
-| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done on branch `a5-patterns-and-coupling`; the reason for leaving out weights and the metric reports are open |
-| B1 SQLite repository | B | **Open**: not on GitHub yet |
-| B2 Fake generator | B | **Open**: not on GitHub yet |
-| B3 Wiring (`bootstrap.py`) | B | **Open**: can start once A4 is merged |
+| A4 `TrainingService` | A | **Done**, PR #3 |
+| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done, PR #4; the reason for leaving out weights and the metric reports are open |
+| B1 SQLite repository (Repository) | B | **Done**, PR #5 |
+| B2 Fake generator | B | **Done** on branch `b2-fake-generator`, PR #6 open |
+| B3 Wiring (`bootstrap.py`) | B | **Open**: next, once B2 is merged |
 | B4 Streamlit UI | B | **Open**: not on GitHub yet |
 | B5 LangChain generator (Gemini) | B | **Open**: not on GitHub yet |
-| End-to-end test: profile → plan → feedback → new plan | A, B | **Open**: after A4 and B3 |
+| End-to-end test: profile → plan → feedback → new plan | A, B | **Open**: after B3 |
 | Final step: metrics, generated diagrams, README for examiners, AI Usage Card, fresh-clone test | A, B | **Open** |
 
 ### Open questions and risks
@@ -193,3 +193,7 @@ The exercise list has 31 exercises (merged, PR #2). `TrainingService` (A4) is bu
 ### 6.12.2026: Patterns, changes since the proposal, coupling script
 
 This README now explains the architecture, the four design patterns with the questions examiners are likely to ask, and the changes since the proposal. The reason for leaving out weights is still open. `scripts/coupling.py` counts incoming and outgoing dependencies and the instability of every package; its results agree with an independent count. The final numbers go into the README once B's packages exist.
+
+### 7.12.2026: B1 and B2 done
+
+The SQLite database (B1, merged as PR #5) keeps the profile, every plan and every rating, each as one JSON row, and opens its own connection for every call, because Streamlit runs each rerun in another thread. The fake generator (B2, PR #6) writes plans by fixed rules from the exercise list: one exercise per muscle group, the user's own equipment before bodyweight exercises, and a substitute from the same muscle group after pain. Its plans pass the real checks for every equipment combination and 1 to 6 training days. 122 tests pass on Python 3.12 to 3.14, nothing patched. Next: B3 wires everything together.

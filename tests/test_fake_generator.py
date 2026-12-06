@@ -48,7 +48,8 @@ def profile(equipment: set[str] | None = None, days: int = 3, goal: str = "muscl
 
 def exercise_ids(plan: WorkoutPlan) -> list[str]:
     """Every exercise once, in the order it first appears."""
-    return list(dict.fromkeys(planned.exercise_id for session in plan.sessions for planned in session.exercises))
+    ids = [planned.exercise_id for session in plan.sessions for planned in session.exercises]
+    return list(dict.fromkeys(ids))
 
 
 def dose(plan: WorkoutPlan, exercise_id: str) -> tuple[int, int]:
