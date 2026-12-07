@@ -88,13 +88,94 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 | Adjustments to "intensity, volume, or exercise selection" | Volume (sets and reps) and exercise selection. Weights are not modelled, so intensity does not change. | *Open: B adds the reason.* |
 | – | Added: an offline mode with a fake generator | Tests and examiners need no API key. |
 
+## Metrics
+
+Measured on 7.12.2026 on commit `32882d8`, with the commands shown. Every number is copied from their output; none is estimated. The course asks for scalability, documentation, testability, coupling, cohesion and at least two own metrics.
+
+| Metric | How | Goal | Result |
+|---|---|---|---|
+| Scalability | add `SessionCountCheck` after the tag `v1`, then `git diff --stat v1 -- src/` | only `bootstrap.py` changes among the existing files | **met**: `bootstrap.py` (2 lines in, 1 out) and the new file |
+| Coupling | `lint-imports`; `python scripts/coupling.py` | no broken import rule | **met**: 4 rules kept, 0 broken; every dependency points to a more stable package |
+| Cohesion | `cohesion -d src/fitness` | report and discuss | from 0 % (classes without state) to 100 %; `TrainingService` 40 % |
+| Testability | `pytest --cov=fitness.domain --cov=fitness.application --cov-branch` | at least 85 %, 0 patched tests | **met**: 100 % of 245 statements and 48 branches, 194 tests, 0 patched |
+| Documentation | the class diagrams generated with `pyreverse`, compared with [ARCHITECTURE.md §10](ARCHITECTURE.md#10-design) | no unexplained difference | *open (B)* |
+| Own metrics | `scripts/evaluate.py` with the real LLM: first-try validity, first-try adherence to the rules' decisions, what the check chain adds | report | *open (B)* |
+
+### Scalability
+
+The question: how much existing code changes when the app gets a new rule for plans? `main` was tagged `v1`, then `SessionCountCheck`, which refuses a plan without one session per training day, was added as a fourth check in a new file:
+
+```
+$ git diff --stat v1 -- src/
+ src/fitness/bootstrap.py                  |  3 ++-
+ src/fitness/domain/session_count_check.py | 18 ++++++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+```
+
+Among the files that existed at `v1`, only `bootstrap.py` changed: one import, and the chain gets one more link. The other checks, `TrainingService`, the generators and the screens stayed untouched, so the check chain is open for extension and closed for modification. A new adaptation rule should behave the same, as a new class and one line in `bootstrap.py`; that was not measured. Its known limit: a rule that needs a new kind of decision also changes `Decision` in `models.py`.
+
+### Coupling
+
+`lint-imports` checks the four import rules in `pyproject.toml` on every change: **4 kept, 0 broken** (31 files, 60 dependencies analysed). `scripts/coupling.py` counts, for each package, the modules of other packages that import it (incoming, Ca) and that it imports (outgoing, Ce). Instability is Ce / (Ca + Ce): 0 means everyone depends on the package and it depends on no one, 1 the reverse.
+
+| Part | Modules | Incoming (Ca) | Outgoing (Ce) | Instability | Depends on | Third-party |
+|---|---|---|---|---|---|---|
+| domain | 7 | 6 | 0 | 0.00 | – | pydantic |
+| application | 2 | 2 | 4 | 0.67 | domain | – |
+| adapters | 4 | 1 | 3 | 0.75 | domain | langchain, pydantic |
+| bootstrap | 1 | 1 | 10 | 0.91 | adapters, application, domain | – |
+| ui | 2 | 0 | 4 | 1.00 | application, bootstrap, domain | streamlit |
+
+- **Every dependency points to a more stable part** (lower instability): `ui` → `bootstrap` → `adapters` → `domain`, and `application` → `domain`. Nothing depends on `ui`, and `domain` depends on nothing of ours. This is the Stable Dependencies Principle, and the import rules keep it.
+- **The frameworks stay at the edge.** LangChain is imported only by the adapters (one file, by an import rule), Streamlit only by `ui`, SQLite only by the adapters.
+- **`bootstrap` has the most outgoing dependencies (10)** on purpose: it is the one place that knows the concrete classes. That is why the scalability experiment had to change it, and nothing else.
+
+### Cohesion
+
+`cohesion` (version 1.2.0) gives each method the share of its class's instance variables that it uses directly, and each class the average over its methods.
+
+| Class | Cohesion |
+|---|---|
+| `ExerciseCatalogue`, `WorkoutPlan`, `KnownExerciseCheck`, `EquipmentCheck` | 100 % |
+| `FakePlanGenerator` | 75 % |
+| `AdaptationPolicy`, `PlanCheck` | 66.67 % |
+| `TrainingService` | 40 % |
+| `LangChainPlanGenerator` | 37.5 % |
+| `SqliteRepository` | 25 % |
+| `Replace`, `Deload`, `Progress`, `Hold`, `TargetCheck`, `SessionCountCheck`, the ports, the other models and the two exceptions | 0 % |
+
+Three things explain every value below 100 %:
+
+- **No state, not low cohesion.** The rules hold no instance variables, and `TargetCheck` and `SessionCountCheck` none of their own (the link to the next check lives in the base class): everything they need comes in as arguments. The ports are interfaces, the models other than `WorkoutPlan` have no methods, and the exceptions carry only their message. With nothing to share, the tool reports 0 %. Stateless classes are what makes the rules and checks easy to test.
+- **State reached through a helper method.** The tool counts only direct use of a variable, not use through another method. Every public method of `SqliteRepository` opens the database through `_connection()`, which reads the one variable, the file path, so they score 0 % although all of them work on the same file. The same happens to `AdaptationPolicy.targets` (through `_target`), `FakePlanGenerator._next_plan` (through `_substitute`) and `LangChainPlanGenerator`, whose `generate` works through helper methods and the stored agent factory. `PlanCheck.violation` is abstract, so it uses nothing.
+- **A real finding: `TrainingService` (40 %).** Its plan loop uses four of its five instance variables, but its three read methods for the screens (`profile`, `current_plan`, `history`) only pass through to the repository. Moving them into a second class would raise the number, but the screens would then need two objects instead of one. We keep one entry point for the UI. The service makes no decisions of its own, so this does not turn it into a God Object.
+
+### Testability
+
+`pytest --cov=fitness.domain --cov=fitness.application --cov-branch` measures the logic:
+
+| Module | Statements | Branches | Coverage |
+|---|---|---|---|
+| `application/service.py` | 55 | 8 | 100 % |
+| `domain/adaptation.py` | 46 | 8 | 100 % |
+| `domain/catalogue.py` | 13 | 0 | 100 % |
+| `domain/checks.py` | 56 | 20 | 100 % |
+| `domain/models.py` | 58 | 10 | 100 % |
+| `domain/ports.py` | 9 | 0 | 100 % |
+| `domain/session_count_check.py` | 8 | 2 | 100 % |
+| **Total** | **245** | **48** | **100 %** |
+
+- **0 patched tests.** No test uses `monkeypatch`, `unittest.mock` or a mocking library (a search of `tests/` finds no match). Stand-ins are small classes written by hand. Those for the core inherit from the port they replace: an in-memory repository and a scripted generator for `TrainingService`, and a generator that always fails for the screens. This works because the core depends only on its ports. The LangChain adapter gets a stand-in agent through its constructor, and a stand-in Gemini server on `127.0.0.1` for the real client.
+- **194 tests in all**, and all of them pass without an API key and with no network but the computer's own (`unshare -rn`, loopback only). With `--cov=fitness`, the whole app is covered to 99 %.
+- **The tests catch bugs.** For the logic, typical bugs were planted in throwaway copies: every one made a test fail (for example 15 in the fake generator and 5 in `SessionCountCheck`).
+
 ## Status
 
 Updated 7.12.2026.
 
-**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 194 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and coupling, cohesion and testability are measured; their reports are open.
+**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 194 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the reports on scalability, coupling, cohesion and testability are in [Metrics](#metrics).
 
-**Next.** The metric reports for coupling, cohesion, testability and scalability. Then B's part of the documentation and metrics: the generated diagrams, `scripts/evaluate.py` and the README sections for examiners. Last, together: the AI Usage Card and a test install from a fresh clone.
+**Next.** B's part of the documentation and metrics: the generated diagrams, `scripts/evaluate.py` and the README sections for examiners, and the reason for leaving out weights. A checks the sequence diagram against the code once more. Last, together: the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -122,11 +203,11 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 14 | AI use cited, with its use cases | slides | both | **Partly**: `AI_USAGE.md` has a row per task; the "Changed by human" column is empty |
 | 15 | AI Usage Card in the repository | slides, spec | both | **Open** |
 | | **Metrics** (measured, never estimated; spec §12) | | | |
-| 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Done** (7.12.2026): only `bootstrap.py` changed (2 lines in, 1 out), plus the new file; the line in B's file with the authors' approval |
+| 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Done** (7.12.2026): only `bootstrap.py` changed (2 lines in, 1 out), plus the new file; the line in B's file with the authors' approval; [report](#scalability) |
 | 17 | Documentation: the generated diagrams compared with the spec | slides | B | **Open** |
-| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (7.12.2026, 194 tests); the report is open |
-| 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Partly**: measured with every package on 7.12.2026; the report is open |
-| 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Partly**: measured on 7.12.2026; the report and its discussion are open |
+| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Done** (7.12.2026): 100 % of 245 statements and 48 branches, 194 tests, 0 patched; [report](#testability) |
+| 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Done** (7.12.2026): 4 rules kept, 0 broken; every dependency points to a more stable package; [report](#coupling) |
+| 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Done** (7.12.2026): from 0 % (no state) to 100 %, `TrainingService` 40 %, discussed; [report](#cohesion) |
 | 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Open**: needs a Gemini key and quota |
 | | **Definition of done** (spec §14) | | | |
 | 22 | Tests and import rules pass in CI | spec | all | **Done** |
@@ -147,7 +228,7 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A2 Checks (Chain of Responsibility, Template Method) | A | **Done**, PR #1 |
 | A3 Exercise list | A | **Done**, PR #2 |
 | A4 `TrainingService` | A | **Done**, PR #3 |
-| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done (PR #4), and the copied plan helper is gone (PR #10), and the scalability experiment is done (branch `a5-scalability`); the metric reports are open |
+| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Done** except the sequence-diagram check: the README sections (PR #4), the copied helper removed (PR #10), the scalability experiment (branch `a5-scalability`) and the reports on coupling, cohesion, testability and scalability (branch `a5-metric-reports`) |
 | B1 SQLite repository (Repository) | B | **Done**, PR #5 |
 | B2 Fake generator | B | **Done**, PR #6; first plans rebuilt as full workouts (branch `real-workouts`) |
 | B3 Wiring (`bootstrap.py`) | B | **Done**, PR #7 |
@@ -231,4 +312,8 @@ The fake generator, which the app uses without an API key, took one exercise per
 ```
 
 Among the files that existed at `v1`, only `bootstrap.py` changed: one import, and the chain gets one more link. The Chain of Responsibility is open for a new check without touching the other checks, `TrainingService` or the generators. The check is not only an experiment: nothing stopped the LLM from writing too many or too few sessions before. 194 tests pass; five bugs planted in a copy of the check all make a test fail.
+
+### 7.12.2026: Metric reports
+
+The new section [Metrics](#metrics) reports scalability, coupling, cohesion and testability, measured on commit `32882d8` with the commands it shows. In short: the scalability experiment changed only `bootstrap.py` among the old files; the 4 import rules hold, and every dependency points to a more stable package; cohesion runs from 0 % for classes without state to 100 %, with `TrainingService` at 40 % because its read methods only pass through to the repository; coverage of the logic is 100 % with 0 patched tests. All 194 tests also pass with no network but loopback. Documentation and the own metrics are B's and still open.
 
