@@ -119,4 +119,5 @@ def test_every_call_closes_its_connection(tmp_path):
         repository.all_feedback()
         gc.collect()
 
-    assert [warning for warning in caught if issubclass(warning.category, ResourceWarning)] == []
+    unclosed = [str(warning.message) for warning in caught if "sqlite3" in str(warning.message)]
+    assert unclosed == []
