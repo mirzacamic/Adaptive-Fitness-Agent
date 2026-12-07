@@ -426,12 +426,12 @@ Keep `AI_USAGE.md` current after every step: date, tool, model, use case, what i
 
 ## 14. Definition of done
 
-- [ ] Fresh clone runs in fake mode by following the README
-- [ ] Real LLM mode works end to end
-- [ ] Tests and `lint-imports` pass in CI
-- [ ] Class and sequence diagrams match the code
-- [ ] Patterns and their use cases are written down in the README
-- [ ] All metrics measured and reported
-- [ ] Libraries and other foreign resources listed
-- [ ] AI usage documented and an AI Usage Card added to the repository
+- [x] Fresh clone runs in fake mode by following the README (7.12.2026: Linux, Python 3.13, clean environment)
+- [x] Real LLM mode works end to end (7.12.2026: `gemini-3.5-flash-lite`, 8 feedback rounds in the app and `scripts/evaluate.py`)
+- [ ] Tests and `lint-imports` pass in CI (every pull request passed; the last push to `main` hit a GitHub Actions outage on 7.12.2026: tick after the next green run)
+- [x] Class and sequence diagrams match the code (`docs/diagrams.md`; the sequence diagram checked again on 7.12.2026)
+- [x] Patterns and their use cases are written down in the README
+- [x] All metrics measured and reported (README, Metrics: the five of the course and three own)
+- [x] Libraries and other foreign resources listed (README, Foreign resources)
+- [ ] AI usage documented and an AI Usage Card added to the repository (`AI_USAGE.md` is current; the card is open)
 - [ ] Both authors can explain every pattern without notes
