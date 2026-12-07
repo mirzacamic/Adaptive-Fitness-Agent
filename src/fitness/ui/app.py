@@ -94,7 +94,7 @@ def _feedback_form(service: TrainingService, plan: WorkoutPlan, catalogue: Exerc
     )
     ratings = []
     with st.form("feedback", clear_on_submit=True):
-        for planned in _distinct(plan):
+        for planned in plan.distinct_exercises():
             exercise_id = planned.exercise_id
             st.markdown(f"**{_name(catalogue, exercise_id)}**, planned {planned.sets} × {planned.reps}")
             sets_column, effort_column, pain_column = st.columns([1, 2, 1])
@@ -137,15 +137,6 @@ def _ask_for_plan(request: Callable[[], WorkoutPlan], success: str) -> None:
     st.session_state["notice"] = success
     st.session_state["show_plan"] = True
     st.rerun()
-
-
-def _distinct(plan: WorkoutPlan) -> list[PlannedExercise]:
-    """Every exercise once, in the order it first appears. It has the same sets and reps everywhere."""
-    first: dict[str, PlannedExercise] = {}
-    for session in plan.sessions:
-        for planned in session.exercises:
-            first.setdefault(planned.exercise_id, planned)
-    return list(first.values())
 
 
 def _name(catalogue: ExerciseCatalogue, exercise_id: str) -> str:

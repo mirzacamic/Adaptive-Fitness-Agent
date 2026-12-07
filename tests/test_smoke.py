@@ -36,6 +36,15 @@ def test_plan_repeats_an_exercise_only_with_the_same_sets_and_reps():
         plan(("push_up", 3, 8), ("push_up", 5, 5))
 
 
+def test_a_plan_lists_each_exercise_once_in_the_order_it_first_appears():
+    workout = plan(("push_up", 3, 8), ("crunch", 2, 12), ("push_up", 3, 8))
+
+    assert workout.distinct_exercises() == [
+        PlannedExercise(exercise_id="push_up", sets=3, reps=8),
+        PlannedExercise(exercise_id="crunch", sets=2, reps=12),
+    ]
+
+
 def test_incomplete_port_implementation_cannot_be_created():
     class ForgetsEverything(TrainingRepository):
         pass
