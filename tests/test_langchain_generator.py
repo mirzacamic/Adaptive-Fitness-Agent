@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
+from fitness.adapters.fake_generator import FULL_BODY, SETS_PER_SESSION, SPLIT_FROM_DAYS
 from fitness.adapters.langchain_generator import RECENT_FEEDBACK, LangChainPlanGenerator
 from fitness.bootstrap import load_catalogue
 from fitness.domain.models import (
@@ -172,6 +173,17 @@ def test_the_prompt_names_every_muscle_group_and_the_limits():
     assert "Sets are 1 to 6, reps are 1 to 30" in agent.system_prompt
 
 
+def test_the_prompt_asks_for_the_plan_structure_of_the_fake_generator():
+    """Both generators write the same kind of first plan. This keeps the numbers in the prompt in step."""
+    agent = StandInAgent({"structured_response": PLAN})
+    generator(agent).generate(PlanRequest(profile=PROFILE))
+
+    assert f"from {SPLIT_FROM_DAYS} training days" in agent.system_prompt
+    for experience, sets in SETS_PER_SESSION.items():
+        assert f"{sets} for {experience}" in agent.system_prompt
+    assert f"at most {len(FULL_BODY)} exercises" in agent.system_prompt
+
+
 # The real agent and client against a stand-in Gemini server
 
 
@@ -292,7 +304,8 @@ def test_the_real_agent_calls_a_tool_and_returns_the_plan(tmp_path):
 
 
 def test_an_invalid_plan_is_reported_at_once_not_retried_inside_the_agent(tmp_path):
-    """The service must see every failed attempt, so LangChain may not retry on its own (handle_errors=False)."""
+    """The service must see every failed attempt, so LangChain may not retry on its own
+    (handle_errors=False)."""
     too_many_sets = {"sessions": [{"exercises": [{"exercise_id": "push_up", "sets": 9, "reps": 10}]}]}
     gemini = GeminiStandIn(plan=too_many_sets)
     try:

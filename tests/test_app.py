@@ -73,7 +73,10 @@ def test_onboarding_shows_a_plan_with_one_table_per_training_day(tmp_path):
     assert [tab.label for tab in at.tabs] == ["Plan", "Feedback", "History"]
     assert [header.value for header in at.tabs[0].subheader] == ["Day 1", "Day 2", "Day 3", "Day 4"]
     assert service.profile().equipment == {"dumbbell"}
-    assert set(table_column(at.tabs[0].table[0], "Sets")) == {5}  # the strength dose
+    day_one = at.tabs[0].table[0]
+    equipment_and_sets = zip(table_column(day_one, "Equipment"), table_column(day_one, "Sets"))
+    # The strength dose. Bodyweight exercises get more reps: they cannot get heavier.
+    assert {sets for equipment, sets in equipment_and_sets if equipment == "Dumbbell"} == {5}
 
 
 def test_plan_shows_exercise_names_not_ids(tmp_path):
