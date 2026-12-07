@@ -371,6 +371,9 @@ sequenceDiagram
         else no plan
             Gen-->>Service: GenerationFailed
         end
+        opt violation or GenerationFailed
+            Service->>Service: next request carries the reason (rejection)
+        end
     end
     alt checks passed
         Service->>Repo: save_plan(plan)

@@ -249,7 +249,7 @@ Updated 7.12.2026.
 
 **Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 211 tests pass, and CI is green on every pull request. All metrics are measured and in [Metrics](#metrics): scalability, coupling, cohesion, testability, documentation and the own metrics with Gemini. The README has the sections examiners need: install and use, the architecture, the patterns, the changes since the proposal and the foreign resources.
 
-**Next.** A checks the sequence diagram against the code once more. Last, together: the AI Usage Card and a test install from a fresh clone.
+**Next.** Together: the AI Usage Card, the "Changed by human" column in `AI_USAGE.md`, a test install from a fresh clone, the ticks of the definition of done in `ARCHITECTURE.md` §14, and explaining each other's patterns.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -269,8 +269,8 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 7 | Strictly modular: no single script, no spaghetti code, no God Objects | slides | all | **Done** so far: the import rules run in CI, and pylint's duplicate-code check finds no copied code (7.12.2026) |
 | 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database, the fake generator, the wiring, the screens and the LLM generator are tested with nothing patched; the LLM part with a stand-in agent and a stand-in Gemini server. Whether B3's round through the app counts as the end-to-end test is open |
 | | **Documentation** | | | |
-| 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B5 builds the LangChain adapter it marks as coming |
-| 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the class and package diagrams generated from the code match it, see [docs/diagrams.md](docs/diagrams.md) |
+| 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns) |
+| 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Done**: in `ARCHITECTURE.md` §10. The class and package diagrams generated from the code match it, see [docs/diagrams.md](docs/diagrams.md); the sequence diagram matches `TrainingService` (checked again 7.12.2026, and the retry that carries the reason added) |
 | 11 | How to install, start and use the program; fake mode needs no API key | slides, spec | B | **Done**: [Install and run](#install-and-run) |
 | 12 | All foreign resources stated: libraries, tools, services | slides, spec | B | **Done**: [Foreign resources](#foreign-resources) |
 | 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Done**: [Changes since the proposal](#changes-since-the-proposal) |
@@ -302,7 +302,7 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A2 Checks (Chain of Responsibility, Template Method) | A | **Done**, PR #1 |
 | A3 Exercise list | A | **Done**, PR #2 |
 | A4 `TrainingService` | A | **Done**, PR #3 |
-| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Done** except the sequence-diagram check: the README sections (PR #4), the copied helper removed (PR #10), the scalability experiment (branch `a5-scalability`) and the reports on coupling, cohesion, testability and scalability (branch `a5-metric-reports`) |
+| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Done**: the README sections (PR #4), the copied helper removed (PR #10), the scalability experiment (PR #12), the metric reports (PR #13) and the sequence-diagram check (branch `a5-sequence-check`) |
 | B1 SQLite repository (Repository) | B | **Done**, PR #5 |
 | B2 Fake generator | B | **Done**, PR #6; first plans rebuilt as full workouts (branch `real-workouts`) |
 | B3 Wiring (`bootstrap.py`) | B | **Done**, PR #7 |
@@ -407,3 +407,8 @@ The README now says how to install the project, start it, use the four screens, 
 ### 7.12.2026: Diagrams generated from the code
 
 `pyreverse -f ALL -o mmd -p fitness src/fitness` drew the class and package diagrams, which are in [docs/diagrams.md](docs/diagrams.md) unedited. A script compared their relations with ARCHITECTURE.md §10 one by one: every class and relation of the design is in the code. The differences are notation (diamonds for held objects, solid arrows where §10 draws dashed ones for interfaces), the chain's link to itself, which pyreverse does not resolve because its type is a forward reference, and the data types and exceptions that §10 leaves out. The package diagram shows the layering the import rules check. With that, all metrics are measured.
+
+### 7.12.2026: Sequence diagram checked again
+
+The sequence diagram in `ARCHITECTURE.md` §10 was compared with `TrainingService` once more: the four repository calls in their order, the rules seeing only the submitted feedback, up to three attempts, the two kinds of failure, saving only an accepted plan, and `PlanRejected` keeping the old one all match. One step was missing: after a failed attempt, the next request carries the reason, which is how a check's message reaches the LLM. It is now in the diagram. With this, A's tasks are done.
+
