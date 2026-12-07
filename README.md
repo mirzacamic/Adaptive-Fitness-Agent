@@ -148,7 +148,7 @@ Measured on 7.12.2026 on commit `32882d8`, with the commands shown. Every number
 | Coupling | `lint-imports`; `python scripts/coupling.py` | no broken import rule | **met**: 4 rules kept, 0 broken; every dependency points to a more stable package |
 | Cohesion | `cohesion -d src/fitness` | report and discuss | from 0 % (classes without state) to 100 %; `TrainingService` 40 % |
 | Testability | `pytest --cov=fitness.domain --cov=fitness.application --cov-branch` | at least 85 %, 0 patched tests | **met**: 100 % of 245 statements and 48 branches, 194 tests, 0 patched |
-| Documentation | the class diagrams generated with `pyreverse`, compared with [ARCHITECTURE.md §10](ARCHITECTURE.md#10-design) | no unexplained difference | *open (B)* |
+| Documentation | the class diagrams generated with `pyreverse`, compared with [ARCHITECTURE.md §10](ARCHITECTURE.md#10-design) | no unexplained difference | **met**: [docs/diagrams.md](docs/diagrams.md). Every class and relation of §10 is in the code; the differences are notation (diamonds, solid inheritance arrows), the chain's link to itself that pyreverse cannot resolve, and the data types and exceptions §10 leaves out, each explained |
 | Own metrics | `scripts/evaluate.py` with the real LLM: first-try validity, first-try adherence to the rules' decisions, what the check chain adds | report | **measured** with `gemini-3.5-flash-lite` on 7.12.2026 ([results](docs/evaluation-langchain.json)): first-try validity 17 of 20 (85 %); first-try adherence 10 of 10 (100 %); accepted within 3 attempts 30 of 30 (100 %), against 27 of 30 (90 %) on attempt 1. All 4 rejections came from the `WorkoutPlan` model's own validation, none from the four checks. 2 calls were repeated because Gemini was overloaded and are not counted. The fake generator as a baseline: 20 of 20 and 10 of 10 |
 
 ### Scalability
@@ -247,9 +247,9 @@ The exercise list in `adapters/catalogue.json` was written for this project with
 
 Updated 7.12.2026.
 
-**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 194 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the reports on scalability, coupling, cohesion and testability are in [Metrics](#metrics).
+**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 211 tests pass, and CI is green on every pull request. All metrics are measured and in [Metrics](#metrics): scalability, coupling, cohesion, testability, documentation and the own metrics with Gemini. The README has the sections examiners need: install and use, the architecture, the patterns, the changes since the proposal and the foreign resources.
 
-**Next.** B's part of the documentation and metrics: the generated diagrams and the README sections for examiners. A checks the sequence diagram against the code once more. Last, together: the AI Usage Card and a test install from a fresh clone.
+**Next.** A checks the sequence diagram against the code once more. Last, together: the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -270,7 +270,7 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database, the fake generator, the wiring, the screens and the LLM generator are tested with nothing patched; the LLM part with a stand-in agent and a stand-in Gemini server. Whether B3's round through the app counts as the end-to-end test is open |
 | | **Documentation** | | | |
 | 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B5 builds the LangChain adapter it marks as coming |
-| 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the diagrams generated from the code are open |
+| 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the class and package diagrams generated from the code match it, see [docs/diagrams.md](docs/diagrams.md) |
 | 11 | How to install, start and use the program; fake mode needs no API key | slides, spec | B | **Done**: [Install and run](#install-and-run) |
 | 12 | All foreign resources stated: libraries, tools, services | slides, spec | B | **Done**: [Foreign resources](#foreign-resources) |
 | 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Done**: [Changes since the proposal](#changes-since-the-proposal) |
@@ -278,7 +278,7 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 15 | AI Usage Card in the repository | slides, spec | both | **Open** |
 | | **Metrics** (measured, never estimated; spec §12) | | | |
 | 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Done** (7.12.2026): only `bootstrap.py` changed (2 lines in, 1 out), plus the new file; the line in B's file with the authors' approval; [report](#scalability) |
-| 17 | Documentation: the generated diagrams compared with the spec | slides | B | **Open** |
+| 17 | Documentation: the generated diagrams compared with the spec | slides | B | **Done**: [docs/diagrams.md](docs/diagrams.md) |
 | 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Done** (7.12.2026): 100 % of 245 statements and 48 branches, 194 tests, 0 patched; [report](#testability) |
 | 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Done** (7.12.2026): 4 rules kept, 0 broken; every dependency points to a more stable package; [report](#coupling) |
 | 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Done** (7.12.2026): from 0 % (no state) to 100 %, `TrainingService` 40 %, discussed; [report](#cohesion) |
@@ -403,3 +403,7 @@ The README now says how to install the project, start it, use the four screens, 
 ### 7.12.2026: Own metrics measured with Gemini
 
 `python scripts/evaluate.py` with `gemini-3.5-flash-lite`: 17 of 20 new plans and 10 of 10 feedback rounds passed on the first attempt, and all 30 within three. Gemini followed the rules' decisions every time. All 4 rejections came from the `WorkoutPlan` model's own validation: three times an exercise with different sets or reps on different days, once more than 6 sets. The reason, passed back, was enough to fix each of them. The four checks found nothing in this run; in a first run, `KnownExerciseCheck` caught an invented exercise. That first run also showed that Gemini answers 503 when overloaded; the script now repeats such calls instead of counting them against the model, and the results above come from a fresh run after that fix.
+
+### 7.12.2026: Diagrams generated from the code
+
+`pyreverse -f ALL -o mmd -p fitness src/fitness` drew the class and package diagrams, which are in [docs/diagrams.md](docs/diagrams.md) unedited. A script compared their relations with ARCHITECTURE.md §10 one by one: every class and relation of the design is in the code. The differences are notation (diamonds for held objects, solid arrows where §10 draws dashed ones for interfaces), the chain's link to itself, which pyreverse does not resolve because its type is a forward reference, and the data types and exceptions that §10 leaves out. The package diagram shows the layering the import rules check. With that, all metrics are measured.
