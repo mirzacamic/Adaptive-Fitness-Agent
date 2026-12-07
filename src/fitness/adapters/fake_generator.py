@@ -7,7 +7,7 @@ port as the LangChain generator, so the core cannot tell where a plan comes from
 from pydantic import ValidationError
 
 from fitness.domain.catalogue import NO_EQUIPMENT, ExerciseCatalogue
-from fitness.domain.models import Decision, Exercise, PlannedExercise, PlanRequest, Session, WorkoutPlan
+from fitness.domain.models import Decision, Exercise, PlannedExercise, PlanRequest, Session, Target, WorkoutPlan
 from fitness.domain.ports import GenerationFailed, PlanGenerator
 
 # Sets and reps of the first plan, by goal. Project defaults, not training advice.
@@ -53,7 +53,7 @@ class FakePlanGenerator(PlanGenerator):
         }
         taken = {target.exercise_id for target in request.targets if target.exercise_id not in must_go}
         exercises = []
-        for target in request.targets:
+        for target in _in_day_order(request):
             exercise_id = target.exercise_id
             if exercise_id in must_go:
                 substitute = self._substitute(exercise_id, allowed, taken | must_go)
@@ -74,6 +74,23 @@ class FakePlanGenerator(PlanGenerator):
             if exercise.muscle_group == replaced.muscle_group and exercise.id not in unavailable
         ]
         return _preferred(candidates)[0] if candidates else None
+
+
+def _in_day_order(request: PlanRequest) -> list[Target]:
+    """The targets in the order that makes `_spread` put every exercise back on its day of the previous plan.
+
+    `_spread` deals the n-th exercise onto day n modulo the number of days, so the order runs through the first
+    exercise of every day, then the second of every day, and so on. An unchanged plan then stays unchanged,
+    and a substitute takes the place of the exercise it replaces.
+    """
+    if request.previous is None:
+        return request.targets
+    place: dict[str, tuple[int, int]] = {}
+    for day, session in enumerate(request.previous.sessions):
+        for position, planned in enumerate(session.exercises):
+            place.setdefault(planned.exercise_id, (position, day))
+    last = (len(place), len(request.previous.sessions))  # targets outside the previous plan go last
+    return sorted(request.targets, key=lambda target: place.get(target.exercise_id, last))
 
 
 def _preferred(exercises: list[Exercise]) -> list[Exercise]:
