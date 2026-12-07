@@ -92,18 +92,20 @@ def test_rules_are_wired_in_the_spec_order():
     ]
 
 
-def test_check_chain_has_all_three_checks():
+def test_check_chain_has_every_check():
     chain = build_check_chain(load_catalogue())
     no_equipment = UserProfile(goal="muscle", experience="beginner", equipment=set(), days_per_week=1)
     request = PlanRequest(profile=no_equipment)
     keep_crunch = PlanRequest(
         profile=no_equipment, targets=[Target(exercise_id="crunch", decision=Decision.HOLD, sets=3, reps=10)]
     )
+    two_days = PlanRequest(profile=no_equipment.model_copy(update={"days_per_week": 2}))
 
     assert chain.run(plan("push_up"), request) is None
     assert chain.run(plan("invented"), request).startswith("Unknown exercises")
     assert chain.run(plan("dumbbell_row"), request).startswith("Not possible with the user's equipment")
     assert chain.run(plan("push_up"), keep_crunch).startswith("Targets not followed")
+    assert chain.run(plan("push_up"), two_days).startswith("Sessions: 1, training days: 2")  # added after v1
 
 
 def test_one_round_through_the_wired_app(tmp_path):

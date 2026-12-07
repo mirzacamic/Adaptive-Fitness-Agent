@@ -24,7 +24,7 @@ Python 3.12 to 3.14, LangChain 1.x with `langchain-google-genai` (Gemini), Pydan
 
 ```
 src/fitness/
-  domain/        models.py, ports.py, adaptation.py, checks.py, catalogue.py
+  domain/        models.py, ports.py, adaptation.py, checks.py, catalogue.py, session_count_check.py
   application/   service.py
   adapters/      sqlite_repository.py, langchain_generator.py, fake_generator.py, catalogue.json
   ui/            app.py
@@ -259,7 +259,7 @@ Implement three links:
 
 Asked for in the prompt but not checked: a replaced exercise gets a substitute, and nothing else is added. Requiring a substitute could make a request unsolvable when no suitable exercise is left.
 
-Do **not** add `SessionCountCheck` yet. It is used later to measure extensibility.
+A fourth link was added after the tag `v1`, for the scalability experiment (§12), in a file of its own: `SessionCountCheck(next_check=None)` in `domain/session_count_check.py` checks that the plan has one session per training day. It runs last.
 
 ## 8. Service (`application/service.py`)
 
@@ -339,6 +339,7 @@ classDiagram
     PlanCheck <|-- KnownExerciseCheck
     PlanCheck <|-- EquipmentCheck
     PlanCheck <|-- TargetCheck
+    PlanCheck <|-- SessionCountCheck
     KnownExerciseCheck --> ExerciseCatalogue
     EquipmentCheck --> ExerciseCatalogue
     FakePlanGenerator --> ExerciseCatalogue

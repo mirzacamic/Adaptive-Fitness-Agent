@@ -23,7 +23,7 @@ The core idea is *the LLM proposes, the code decides*: fixed rules decide how th
 | Pattern | Problem it solves | Where | Built |
 |---|---|---|---|
 | Strategy | How the training changes depends on the feedback, and a new rule should not touch the old ones | `domain/adaptation.py` | yes (A1) |
-| Chain of Responsibility | The LLM's plan is untrusted and needs several independent checks | `domain/checks.py` | yes (A2) |
+| Chain of Responsibility | The LLM's plan is untrusted and needs several independent checks | `domain/checks.py`; the fourth check in `domain/session_count_check.py` | yes (A2, the fourth check in A5) |
 | Adapter | The core must not depend on LangChain, its types or its exceptions | the interface `PlanGenerator` in `domain/ports.py`; the adapter `adapters/langchain_generator.py` | yes (B5) |
 | Repository | The core must not know SQL | the interface `TrainingRepository` in `domain/ports.py`; `adapters/sqlite_repository.py` | yes (B1) |
 
@@ -47,18 +47,19 @@ An exercise rated twice counts with its worst values, and an exercise without a 
 
 ### Chain of Responsibility: the plan checks
 
-Every new plan passes three checks before it is saved:
+Every new plan passes four checks before it is saved:
 
 1. `KnownExerciseCheck`: every exercise exists in the catalogue. This catches exercises the LLM invented.
 2. `EquipmentCheck`: the user owns the equipment every exercise needs.
 3. `TargetCheck`: the plan carries out the rules' decisions exactly, and contains no exercise that caused pain.
+4. `SessionCountCheck`: the plan has one session per training day. It was added last, as the scalability experiment.
 
 Each check holds the next one. If it finds a problem, it stops the chain and returns a message that names every problem of its kind. `TrainingService` sends that message back to the generator, which gets up to 3 attempts. If the check finds nothing, it passes the plan on.
 
 **Template Method:** the common procedure, `run` (check, then stop or pass on), is written once in the abstract base class `PlanCheck`. Each check fills in only its own step, `violation`.
 
 - **Isn't "first match wins" in the Strategy also a chain?** It depends on who decides. Each check knows its successor and decides itself whether to stop or to pass the plan on. The rules do not know each other; the policy picks one.
-- **Scalability:** a new check is a new class plus one line in `bootstrap.py`. This is our scalability experiment (`SessionCountCheck`).
+- **Scalability:** a new check is a new class plus one link in `bootstrap.py`. We measured it with `SessionCountCheck`, added after the tag `v1`: among the files that existed at `v1`, only `bootstrap.py` changed, by an import and the longer chain.
 
 ### Adapter: the plan generator
 
@@ -91,9 +92,9 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 
 Updated 7.12.2026.
 
-**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 184 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and coupling, cohesion and testability are measured; their reports are open.
+**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 194 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and coupling, cohesion and testability are measured; their reports are open.
 
-**Next.** Merge the cleanup of the copied plan helper and the full workouts, in this order, then tag `v1` and run the scalability experiment; after the tag, nothing else may change in `src/`. Alongside: the metric reports, the generated diagrams, `scripts/evaluate.py`, the README sections for examiners, the AI Usage Card and a test install from a fresh clone.
+**Next.** The metric reports for coupling, cohesion, testability and scalability. Then B's part of the documentation and metrics: the generated diagrams, `scripts/evaluate.py` and the README sections for examiners. Last, together: the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -121,9 +122,9 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 14 | AI use cited, with its use cases | slides | both | **Partly**: `AI_USAGE.md` has a row per task; the "Changed by human" column is empty |
 | 15 | AI Usage Card in the repository | slides, spec | both | **Open** |
 | | **Metrics** (measured, never estimated; spec §12) | | | |
-| 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Open**: done last |
+| 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Done** (7.12.2026): only `bootstrap.py` changed (2 lines in, 1 out), plus the new file; the line in B's file with the authors' approval |
 | 17 | Documentation: the generated diagrams compared with the spec | slides | B | **Open** |
-| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (7.12.2026, 184 tests); the report is open |
+| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (7.12.2026, 194 tests); the report is open |
 | 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Partly**: measured with every package on 7.12.2026; the report is open |
 | 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Partly**: measured on 7.12.2026; the report and its discussion are open |
 | 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Open**: needs a Gemini key and quota |
@@ -146,7 +147,7 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A2 Checks (Chain of Responsibility, Template Method) | A | **Done**, PR #1 |
 | A3 Exercise list | A | **Done**, PR #2 |
 | A4 `TrainingService` | A | **Done**, PR #3 |
-| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done (PR #4), and the copied plan helper is gone (branch `a5-one-plan-helper`); the metric reports and the scalability experiment are open |
+| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done (PR #4), and the copied plan helper is gone (PR #10), and the scalability experiment is done (branch `a5-scalability`); the metric reports are open |
 | B1 SQLite repository (Repository) | B | **Done**, PR #5 |
 | B2 Fake generator | B | **Done**, PR #6; first plans rebuilt as full workouts (branch `real-workouts`) |
 | B3 Wiring (`bootstrap.py`) | B | **Done**, PR #7 |
@@ -218,3 +219,16 @@ The rules, the checks and the screens each had their own copy of the loop that l
 ### 7.12.2026: Full workouts instead of two exercises a day
 
 The fake generator, which the app uses without an API key, took one exercise per muscle group and dealt the six onto the training days: with three days, two exercises a day. It now writes full workouts. Up to three days a week, every day is the same full-body session; from four days, upper-body and lower-body days alternate. A session fills a template of muscle groups, the most important first and with the user's own equipment before bodyweight exercises, until the next exercise would exceed 20, 25 or 30 sets for a beginner, an intermediate or an advanced user. A beginner who wants muscle and owns nothing gets six exercises: bodyweight squat, push-up, superman, glute bridge, pike push-up and crunch, 3×10 each. Strength stays 5×5, but bodyweight exercises get 3×10, because they cannot get heavier. Later plans keep every exercise on its days, and a substitute takes the replaced exercise's place on all of them. The exercise list grew from 31 to 46 with the staples it lacked (front squat, goblet squat, kettlebell swing, overhead press, glute bridges, calf raise and more), still one piece of equipment each, and each muscle group lists its main lift first. The LLM's prompt asks for the same structure, and a test keeps its numbers in step with the fake generator. These are project defaults, not training advice. 184 tests pass; 15 bugs planted in a copy of the generator all make a test fail.
+
+### 7.12.2026: The scalability experiment
+
+`main` was tagged `v1`. Then `SessionCountCheck`, which refuses a plan without one session per training day, was added as a fourth link of the check chain, in a new file, `domain/session_count_check.py`. `git diff --stat v1 -- src/` shows:
+
+```
+ src/fitness/bootstrap.py                  |  3 ++-
+ src/fitness/domain/session_count_check.py | 18 ++++++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+```
+
+Among the files that existed at `v1`, only `bootstrap.py` changed: one import, and the chain gets one more link. The Chain of Responsibility is open for a new check without touching the other checks, `TrainingService` or the generators. The check is not only an experiment: nothing stopped the LLM from writing too many or too few sessions before. 194 tests pass; five bugs planted in a copy of the check all make a test fail.
+
