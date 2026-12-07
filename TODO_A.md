@@ -25,7 +25,7 @@ After feedback, these rules decide what happens to each exercise.
 - [x] An exercise rated twice uses the worst values, so "easy" plus "hard" counts as hard.
 - [x] Write tests for every rule and its edges: effort 6 vs 7, effort 8 vs 9, deload at 1 set, progress at 30 reps.
 - Pattern: **Strategy**. Each rule is its own class. A new rule means a new class, and the old rules stay untouched.
-- [ ] Merge, then tell B.
+- [x] Merge, then tell B.
 
 ## A2. Checks (`domain/checks.py`, spec §7)
 Every new plan is inspected before it is saved, because the LLM can make mistakes.
@@ -35,7 +35,7 @@ Every new plan is inspected before it is saved, because the LLM can make mistake
 - [x] When a check fails, it returns a clear message. The message goes back to the LLM so it can fix the plan on the next try.
 - [x] Write tests: each check catches its own problem and lets a good plan through, and the chain stops at the first problem.
 - Patterns: **Chain of Responsibility**, because each check passes the plan on to the next. **Template Method**, because `run` calls each check's own `violation`.
-- [ ] Merge, then tell B. B can now build the wiring (`bootstrap.py`).
+- [x] Merge, then tell B. B can now build the wiring (`bootstrap.py`).
 
 ## A3. Exercise list (`adapters/catalogue.json`)
 - [x] Grow the list from 5 to about 30 exercises, using the names from A0. Aim for about 5 per muscle group.

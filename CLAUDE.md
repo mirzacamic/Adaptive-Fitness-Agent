@@ -47,6 +47,7 @@ Before calling a task done, check which of these it moves, and whether the statu
 - For logic, plant typical bugs in a throwaway copy outside the repository. Every one must make a test fail.
 - Coverage: `pytest --cov=fitness.domain --cov=fitness.application --cov-branch`, at least 85 %.
 - CI runs Python 3.12 and 3.14. Other versions can be tried in throwaway virtual environments outside the repository.
+- No copied code: `pylint --disable=all --enable=duplicate-code src/fitness` reports nothing. The course names Cut-and-Paste Programming as an anti-pattern.
 - After a change to a class or its relations, compare `pyreverse -f ALL -o mmd -p fitness src/fitness` with the diagrams in `ARCHITECTURE.md` §10.
 - Style: lines of at most 112 characters, LF line endings.
 

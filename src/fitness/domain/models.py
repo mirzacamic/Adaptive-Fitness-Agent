@@ -41,6 +41,18 @@ class WorkoutPlan(BaseModel):
                     raise ValueError(f"{planned.exercise_id} must have the same sets and reps everywhere")
         return self
 
+    def distinct_exercises(self) -> list[PlannedExercise]:
+        """Every exercise once, in the order it first appears.
+
+        The validator above guarantees the same sets and reps wherever an exercise occurs, so one entry stands
+        for all.
+        """
+        first: dict[str, PlannedExercise] = {}
+        for session in self.sessions:
+            for planned in session.exercises:
+                first.setdefault(planned.exercise_id, planned)
+        return list(first.values())
+
 
 class Feedback(BaseModel):
     exercise_id: str

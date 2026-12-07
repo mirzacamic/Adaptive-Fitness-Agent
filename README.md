@@ -84,16 +84,16 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 |---|---|---|
 | CI on GitLab | CI on GitHub Actions | The repository is on GitHub. |
 | "The agent evaluates user feedback and training history to suggest adjustments" | Fixed rules evaluate the feedback (Strategy). The agent writes each plan within the rules' decisions: it composes the first plan and picks substitutes. The checks inspect its answer before it is saved. | *The LLM proposes, the code decides*: the rules are deterministic and tested, and the LLM's answer is untrusted, so it is checked. |
-| Adjustments to "intensity, volume, or exercise selection" | Volume (sets and reps) and exercise selection. Weights are not modelled, so intensity does not change. | *Open: the authors add the reason.* |
+| Adjustments to "intensity, volume, or exercise selection" | Volume (sets and reps) and exercise selection. Weights are not modelled, so intensity does not change. | *Open: B adds the reason.* |
 | – | Added: an offline mode with a fake generator | Tests and examiners need no API key. |
 
 ## Status
 
 Updated 7.12.2026.
 
-**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService`. Of B's part, the SQLite database (B1), the fake generator (B2) the wiring (B3) and the screens (B4) are merged: the app runs in the browser in fake mode, from onboarding to adapted plans. The LangChain agent (B5) is built, in review, and ran with the real Gemini model: every plan it delivered followed the rules' decisions exactly. 157 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
+**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 158 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and coupling, cohesion and testability are measured; their reports are open.
 
-**Next.** Merge B5. Then the end-to-end test. Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
+**Next.** Merge the cleanup of the copied plan helper, then tag `v1` and run the scalability experiment; after the tag, nothing else may change in `src/`. Alongside: the metric reports, the generated diagrams, `scripts/evaluate.py`, the README sections for examiners, the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -110,22 +110,22 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 4 | Adaptation mode: the user answers questions about the training | slides, proposal | B4 | **Done**: the feedback screen asks for sets done, effort and pain per exercise |
 | 5 | Dynamic adaptation of the plan to those answers | slides, proposal | A1, A2, A4 | **Done**, and visible in the app |
 | 6 | Training history stored locally (SQLite) | proposal | B1 | **Done**: `SqliteRepository` (B1), wired in `bootstrap.py` (B3) |
-| 7 | Strictly modular: no single script, no spaghetti code, no God Objects | slides | all | **Done** so far: the import rules run in CI |
+| 7 | Strictly modular: no single script, no spaghetti code, no God Objects | slides | all | **Done** so far: the import rules run in CI, and pylint's duplicate-code check finds no copied code (7.12.2026) |
 | 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database, the fake generator, the wiring, the screens and the LLM generator are tested with nothing patched; the LLM part with a stand-in agent and a stand-in Gemini server. Whether B3's round through the app counts as the end-to-end test is open |
 | | **Documentation** | | | |
 | 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B5 builds the LangChain adapter it marks as coming |
 | 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the diagrams generated from the code are open |
 | 11 | How to install, start and use the program; fake mode needs no API key | slides, spec | B | **Open**: the app starts with `streamlit run src/fitness/ui/app.py`; the README section is open |
 | 12 | All foreign resources stated: libraries, tools, services | slides, spec | B | **Open** |
-| 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Partly**: [Changes since the proposal](#changes-since-the-proposal); the reason for leaving out weights is missing |
+| 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Partly**: [Changes since the proposal](#changes-since-the-proposal); the reason for leaving out weights is missing; B adds it |
 | 14 | AI use cited, with its use cases | slides | both | **Partly**: `AI_USAGE.md` has a row per task; the "Changed by human" column is empty |
 | 15 | AI Usage Card in the repository | slides, spec | both | **Open** |
 | | **Metrics** (measured, never estimated; spec §12) | | | |
 | 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Open**: done last |
 | 17 | Documentation: the generated diagrams compared with the spec | slides | B | **Open** |
-| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (6.12.2026); the final report is open |
-| 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Partly**: the script is ready and cross-checked; the final numbers once B's packages exist |
-| 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Open**: the tool works |
+| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (7.12.2026, 158 tests); the report is open |
+| 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Partly**: measured with every package on 7.12.2026; the report is open |
+| 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Partly**: measured on 7.12.2026; the report and its discussion are open |
 | 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Open**: needs a Gemini key and quota |
 | | **Definition of done** (spec §14) | | | |
 | 22 | Tests and import rules pass in CI | spec | all | **Done** |
@@ -146,12 +146,12 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A2 Checks (Chain of Responsibility, Template Method) | A | **Done**, PR #1 |
 | A3 Exercise list | A | **Done**, PR #2 |
 | A4 `TrainingService` | A | **Done**, PR #3 |
-| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done, PR #4; the reason for leaving out weights and the metric reports are open |
+| A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done (PR #4), and the copied plan helper is gone (branch `a5-one-plan-helper`); the metric reports and the scalability experiment are open |
 | B1 SQLite repository (Repository) | B | **Done**, PR #5 |
 | B2 Fake generator | B | **Done**, PR #6 |
 | B3 Wiring (`bootstrap.py`) | B | **Done**, PR #7 |
 | B4 Streamlit UI | B | **Done**, PR #8 |
-| B5 LangChain generator (Gemini) | B | **Done** on branch `b5-langchain`, pull request open |
+| B5 LangChain generator (Gemini) | B | **Done**, PR #9 |
 | End-to-end test: profile → plan → feedback → new plan | A, B | **Open**: B3's test runs one round through the wired app; A and B decide whether that counts |
 | Final step: metrics, generated diagrams, README for examiners, AI Usage Card, fresh-clone test | A, B | **Open** |
 
@@ -210,3 +210,7 @@ The app runs in the browser: `streamlit run src/fitness/ui/app.py`. On the first
 `adapters/langchain_generator.py` asks a LangChain agent on Gemini for the plan. The agent has two tools, built for each request: `search_exercises` offers only exercises the user's equipment allows and that are not excluded, and `get_recent_feedback` shows the latest ratings. Every library error becomes `GenerationFailed`, so the service's three attempts count and log it. Decided: the client makes one retry with a 60-second timeout, so a rate limit cannot freeze the app for minutes, and the model thinks at level low. The tests use a stand-in agent, and run the real agent and client against a stand-in for the Gemini server: one tool call and a plan, an invalid plan, and a rate limit. For the real model, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in the key; the file is git-ignored. 157 tests pass.
 
 The run with the real model (`gemini-3.5-flash-lite`, profile endurance, 2 days, kettlebell and pull-up bar): onboarding and 8 feedback rounds. All 7 plans it delivered pass every check, and replaying the rounds through the rules shows that each one carried out the decisions exactly: one rep more, one set fewer, a substitute with the same sets and reps after pain (kettlebell row by reverse snow angel, pull-up by chin-up). The 8th round got no plan after 3 attempts; the reason was not recorded, likely the free tier's rate limit. Next: the end-to-end test.
+
+### 7.12.2026: One plan helper instead of three copies
+
+The rules, the checks and the screens each had their own copy of the loop that lists every exercise of a plan once, and pylint's duplicate-code check flagged it: the course names Cut-and-Paste Programming as an anti-pattern. It is now one method, `WorkoutPlan.distinct_exercises()`, and the check finds no copies. This had to happen before the tag `v1`, because the scalability experiment counts every change to `src/` after it. 158 tests pass. Coupling, cohesion and coverage are measured on the complete app; the reports follow.

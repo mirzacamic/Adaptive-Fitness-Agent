@@ -89,7 +89,7 @@ class AdaptationPolicy:
         ratings: dict[str, list[Feedback]] = {}
         for item in feedback:
             ratings.setdefault(item.exercise_id, []).append(item)
-        exercises = _distinct_exercises(plan)
+        exercises = plan.distinct_exercises()
         return [self._target(planned, ratings.get(planned.exercise_id, [])) for planned in exercises]
 
     def _target(self, planned: PlannedExercise, ratings: list[Feedback]) -> Target:
@@ -108,18 +108,6 @@ class AdaptationPolicy:
         raise ValueError(
             f"No strategy matches {planned.exercise_id}. The last one should match always, like Hold."
         )
-
-
-def _distinct_exercises(plan: WorkoutPlan) -> list[PlannedExercise]:
-    """Every exercise once, in the order it first appears.
-
-    WorkoutPlan guarantees the same dose everywhere, so the first occurrence stands for all.
-    """
-    first: dict[str, PlannedExercise] = {}
-    for session in plan.sessions:
-        for planned in session.exercises:
-            first.setdefault(planned.exercise_id, planned)
-    return list(first.values())
 
 
 def _worst(ratings: list[Feedback]) -> Feedback:

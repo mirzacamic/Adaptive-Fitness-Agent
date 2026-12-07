@@ -7,7 +7,7 @@ generator as the reason for the next attempt, so it names every problem of its k
 from abc import ABC, abstractmethod
 
 from .catalogue import ExerciseCatalogue
-from .models import Decision, PlannedExercise, PlanRequest, WorkoutPlan
+from .models import Decision, PlanRequest, WorkoutPlan
 
 
 class PlanCheck(ABC):
@@ -36,7 +36,11 @@ class KnownExerciseCheck(PlanCheck):
         self._catalogue = catalogue
 
     def violation(self, plan: WorkoutPlan, request: PlanRequest) -> str | None:
-        unknown = [exercise_id for exercise_id in _exercises(plan) if self._catalogue.get(exercise_id) is None]
+        unknown = [
+            planned.exercise_id
+            for planned in plan.distinct_exercises()
+            if self._catalogue.get(planned.exercise_id) is None
+        ]
         if unknown:
             return f"Unknown exercises: {', '.join(unknown)}. Use only exercises from the catalogue."
         return None
@@ -52,11 +56,11 @@ class EquipmentCheck(PlanCheck):
     def violation(self, plan: WorkoutPlan, request: PlanRequest) -> str | None:
         usable = {exercise.id for exercise in self._catalogue.available(request.profile.equipment)}
         unusable = []
-        for exercise_id in _exercises(plan):
-            exercise = self._catalogue.get(exercise_id)
+        for planned in plan.distinct_exercises():
+            exercise = self._catalogue.get(planned.exercise_id)
             # An unknown exercise is KnownExerciseCheck's business, so this check also works on its own.
-            if exercise is not None and exercise_id not in usable:
-                unusable.append(f"{exercise_id} (needs {exercise.equipment})")
+            if exercise is not None and planned.exercise_id not in usable:
+                unusable.append(f"{planned.exercise_id} (needs {exercise.equipment})")
         if unusable:
             return (
                 f"Not possible with the user's equipment: {', '.join(unusable)}. "
@@ -73,7 +77,7 @@ class TargetCheck(PlanCheck):
     """
 
     def violation(self, plan: WorkoutPlan, request: PlanRequest) -> str | None:
-        in_plan = _exercises(plan)
+        in_plan = {planned.exercise_id: planned for planned in plan.distinct_exercises()}
         must_go = request.excluded | {
             target.exercise_id for target in request.targets if target.decision == Decision.REPLACE
         }
@@ -92,13 +96,6 @@ class TargetCheck(PlanCheck):
             return f"Targets not followed: {'; '.join(problems)}."
         return None
 
-
-def _exercises(plan: WorkoutPlan) -> dict[str, PlannedExercise]:
-    """The plan's exercises by ID, in the order they first appear.
-
-    WorkoutPlan guarantees the same dose wherever an exercise occurs, so one entry per exercise is enough.
-    """
-    return {planned.exercise_id: planned for session in plan.sessions for planned in session.exercises}
 
 
 def _dose(sets: int, reps: int) -> str:
