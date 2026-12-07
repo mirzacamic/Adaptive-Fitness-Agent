@@ -315,7 +315,7 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 
 - **Gemini quota:** `scripts/evaluate.py` needs many LLM calls (20 plans and 10 feedback cases, up to 3 attempts each), and by default a rate limit waits about 34 seconds per attempt. Check the quota early: in the real run on 7.12.2026, the 8th feedback round within a few minutes got no plan, probably because of the rate limit.
 - **The repository is public.** Never commit an API key. `docs/course-intro.pdf.pdf` holds the course slides with the staff's email addresses; consider removing it.
-- **Line endings:** pulling through Windows Git turns the merged files into CRLF. A `.gitattributes` file with `* text=auto eol=lf` would stop it.
+- **Line endings:** pulling through Windows Git turned the merged files into CRLF. Since 7.12.2026, `.gitattributes` (`* text=auto eol=lf`) makes Git check out every text file with LF; the next pull through Windows Git shows whether it holds.
 
 ## Progress log
 
@@ -411,4 +411,8 @@ The README now says how to install the project, start it, use the four screens, 
 ### 7.12.2026: Sequence diagram checked again
 
 The sequence diagram in `ARCHITECTURE.md` §10 was compared with `TrainingService` once more: the four repository calls in their order, the rules seeing only the submitted feedback, up to three attempts, the two kinds of failure, saving only an accepted plan, and `PlanRejected` keeping the old one all match. One step was missing: after a failed attempt, the next request carries the reason, which is how a check's message reaches the LLM. It is now in the diagram. With this, A's tasks are done.
+
+### 7.12.2026: LF line endings for everyone
+
+Every pull through Windows Git had turned the merged files into CRLF, so `git status` showed changes that were none. A `.gitattributes` file with `* text=auto eol=lf` now tells Git to check out every text file with LF on every platform; PDFs are detected as binary and left alone. The files in the repository were LF already, so nothing else changed.
 

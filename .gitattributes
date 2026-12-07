@@ -1,0 +1,3 @@
+# Store and check out every text file with LF, on every platform. Without it, pulls through Windows Git
+# turned merged files into CRLF. Git detects binary files such as PDFs itself and leaves them alone.
+* text=auto eol=lf
