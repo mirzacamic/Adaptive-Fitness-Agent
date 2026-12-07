@@ -28,7 +28,7 @@ Everything is written in **Python**, including the screens. **Streamlit** turns 
 1. [x] **Database** (`adapters/sqlite_repository.py`): saves and loads the profile, plans and feedback in SQLite.
 2. [x] **Fake generator** (`adapters/fake_generator.py`): makes valid plans without the LLM, so tests and the examiners need no API key.
 3. [x] **Wiring** (`bootstrap.py`): the one place that puts all the pieces together and picks fake or real LLM. **Wait until A's rules and checks are merged.**
-4. [ ] **UI** (`ui/app.py`): the Streamlit screens for onboarding, the current plan, the feedback form and the history.
+4. [x] **UI** (`ui/app.py`): the Streamlit screens for onboarding, the current plan, the feedback form and the history.
 5. [ ] **Real LLM generator** (`adapters/langchain_generator.py`): asks Gemini through LangChain to write the plan. Try it once with a real API key, all the way through the app.
 
 ## Together

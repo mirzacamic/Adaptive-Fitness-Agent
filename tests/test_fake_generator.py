@@ -131,6 +131,37 @@ def test_next_plan_follows_the_targets_and_replaces_with_the_same_muscle_group()
     assert CHECKS.run(plan, request) is None
 
 
+@pytest.mark.parametrize("days", range(1, 7))
+def test_a_plan_without_changes_keeps_every_exercise_on_its_day(days):
+    for equipment in EVERY_EQUIPMENT_CHOICE:
+        user = profile(equipment, days)
+        previous = generator.generate(PlanRequest(profile=user))
+        targets = [
+            Target(exercise_id=e, decision=Decision.HOLD, sets=dose(previous, e)[0], reps=dose(previous, e)[1])
+            for e in exercise_ids(previous)
+        ]
+
+        assert generator.generate(PlanRequest(profile=user, previous=previous, targets=targets)) == previous
+
+
+def test_a_substitute_takes_the_day_and_place_of_the_replaced_exercise():
+    user = profile({"dumbbell"}, days=3)
+    previous = generator.generate(PlanRequest(profile=user))
+    painful = previous.sessions[1].exercises[0].exercise_id
+    targets = [
+        Target(exercise_id=e, decision=Decision.REPLACE if e == painful else Decision.HOLD, sets=3, reps=10)
+        for e in exercise_ids(previous)
+    ]
+
+    plan = generator.generate(PlanRequest(profile=user, previous=previous, targets=targets, excluded={painful}))
+
+    substitute = plan.sessions[1].exercises[0].exercise_id
+    assert substitute != painful
+    assert group(substitute) == group(painful)
+    assert [plan.sessions[0], plan.sessions[2]] == [previous.sessions[0], previous.sessions[2]]
+    assert plan.sessions[1].exercises[1:] == previous.sessions[1].exercises[1:]
+
+
 def test_replaced_exercise_is_dropped_when_its_group_has_nothing_left():
     previous = WorkoutPlan(
         sessions=[
