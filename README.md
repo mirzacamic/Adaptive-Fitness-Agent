@@ -249,7 +249,7 @@ Updated 7.12.2026.
 
 **Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 211 tests pass, and CI is green on every pull request. All metrics are measured and in [Metrics](#metrics): scalability, coupling, cohesion, testability, documentation and the own metrics with Gemini. The README has the sections examiners need: install and use, the architecture, the patterns, the changes since the proposal and the foreign resources.
 
-**Next.** Together: the AI Usage Card, the "Changed by human" column in `AI_USAGE.md`, a test install from a fresh clone, the ticks of the definition of done in `ARCHITECTURE.md` §14, and explaining each other's patterns.
+**Next.** Together: the AI Usage Card, the "Changed by human" column in `AI_USAGE.md` and explaining each other's patterns; then the last three ticks of the definition of done in `ARCHITECTURE.md` §14 (CI, the card, the patterns).
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -285,7 +285,7 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Done**: [Metrics](#metrics) |
 | | **Definition of done** (spec §14) | | | |
 | 22 | Tests and import rules pass in CI | spec | all | **Done** |
-| 23 | A fresh clone runs in fake mode by following this README | spec | both | **Open** |
+| 23 | A fresh clone runs in fake mode by following this README | spec | both | **Done** (7.12.2026): cloned into an empty folder and followed *Install and run* exactly, on Linux with Python 3.13 and no settings or key: the install, every command under *Tests and metrics* (211 tests pass) and the app in fake mode, through onboarding and one round of feedback |
 | 24 | Real LLM mode works end to end | spec | B5 | **Done** (7.12.2026): onboarding and 8 feedback rounds with `gemini-3.5-flash-lite` |
 | 25 | Both authors can explain every pattern without notes | slides, spec | both | **Open** |
 | | **Presentation** (course Task 2) | | | |
@@ -415,4 +415,8 @@ The sequence diagram in `ARCHITECTURE.md` §10 was compared with `TrainingServic
 ### 7.12.2026: LF line endings for everyone
 
 Every pull through Windows Git had turned the merged files into CRLF, so `git status` showed changes that were none. A `.gitattributes` file with `* text=auto eol=lf` now tells Git to check out every text file with LF on every platform; PDFs are detected as binary and left alone. The files in the repository were LF already, so nothing else changed.
+
+### 7.12.2026: Fresh clone and definition of done
+
+A fresh clone was installed in an empty folder by following *Install and run* word for word, on Linux with Python 3.13 and none of our settings: the install worked, `pip check` found no conflicts, every command under *Tests and metrics* ran (211 tests pass; `evaluate.py --fake` accepts all 30 cases on the first attempt), and the app started in fake mode and went through onboarding and one round of feedback. Six of the nine items of the definition of done in `ARCHITECTURE.md` §14 are ticked, each with its evidence. Open: CI on `main` (the last run hit a GitHub Actions outage), the AI Usage Card, and explaining the patterns without notes.
 
