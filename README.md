@@ -2,6 +2,56 @@
 
 A local web app that writes a personal workout plan and adapts it after every training session. The user enters a profile and gets a plan; after training, they rate each exercise. Fixed rules decide what changes: one rep more, one set fewer, or a replacement after pain. An LLM (Gemini, through LangChain) picks the exercises within those limits, and the code checks its answer before it is saved. A university project for Design Patterns UE at TU Graz. The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+## Install and run
+
+You need Python 3.12, 3.13 or 3.14, and Git. The app was run on Windows and Linux; CI tests it on Ubuntu.
+
+```
+git clone https://github.com/mirzacamic/Adaptive-Fitness-Agent.git
+cd Adaptive-Fitness-Agent
+python -m venv .venv
+.venv\Scripts\activate          # Windows PowerShell; on macOS and Linux: source .venv/bin/activate
+pip install -c constraints.txt -e ".[dev]"
+```
+
+`constraints.txt` pins every library, including the indirect ones, to the version the project was tested with. If PowerShell refuses to activate the environment, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or call `.venv\Scripts\python` instead of `python`.
+
+### Start
+
+```
+streamlit run src/fitness/ui/app.py
+```
+
+The browser opens the app at http://localhost:8501. Without further settings it runs in **fake mode**: the plans come from a generator that follows fixed rules, with no API key and no internet. The data is kept in `fitness.db` in the folder the app was started from; delete the file to start again with a new profile.
+
+### Use
+
+1. **Profile.** Choose a goal, your experience, the equipment you have and the training days per week (1 to 6), then *Create my plan*.
+2. **Plan.** One table per training day: the exercises with their sets and reps.
+3. **Feedback**, after training. For each exercise, the sets you did, the effort from 1 (very easy) to 10 (the most you can do), and whether it hurt. Leave an exercise as it is if it went fine. After *Submit feedback*, the [rules](#strategy-the-adaptation-rules) decide what changes, and the new plan appears in the Plan tab. An exercise that hurt is replaced and never planned again.
+4. **History.** Every rating so far, the newest first.
+
+If no valid plan comes back after three attempts, the app says so and keeps the current plan.
+
+### With Gemini
+
+1. Get a free API key in Google AI Studio.
+2. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (Windows: `copy .streamlit\secrets.toml.example .streamlit\secrets.toml`) and put the key into it.
+3. Start the app as above. The plans now come from `gemini-3.5-flash-lite` through LangChain; the rules and the checks stay the same.
+
+`PLAN_GENERATOR = "fake"` in that file switches back to fake mode. `secrets.toml` is in `.gitignore`: never commit it, the repository is public. Instead of the file, environment variables with the same names work too: `PLAN_GENERATOR`, `LLM_MODEL`, `GOOGLE_API_KEY`, and `FITNESS_DB` for the database file.
+
+### Tests and metrics
+
+```
+pytest                                          # all tests; no key, no network
+lint-imports                                    # the four import rules
+python scripts/coupling.py                      # coupling per package
+cohesion -d src/fitness                         # cohesion per class
+pyreverse -f ALL -o mmd -p fitness src/fitness  # class diagrams from the code
+python scripts/evaluate.py                      # own metrics with Gemini; --fake for a baseline without a key
+```
+
 ## Architecture
 
 The code is split into layers. Each layer uses only the ones listed in its row:
@@ -85,7 +135,7 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 |---|---|---|
 | CI on GitLab | CI on GitHub Actions | The repository is on GitHub. |
 | "The agent evaluates user feedback and training history to suggest adjustments" | Fixed rules evaluate the feedback (Strategy). The agent writes each plan within the rules' decisions: it composes the first plan and picks substitutes. The checks inspect its answer before it is saved. | *The LLM proposes, the code decides*: the rules are deterministic and tested, and the LLM's answer is untrusted, so it is checked. |
-| Adjustments to "intensity, volume, or exercise selection" | Volume (sets and reps) and exercise selection. Weights are not modelled, so intensity does not change. | *Open: B adds the reason.* |
+| Adjustments to "intensity, volume, or exercise selection" | Volume (sets and reps) and exercise selection. Weights are not modelled, so intensity does not change. | Safety: without knowing what a user can lift, the LLM or a rule could prescribe a load that injures, while one set or one rep more or less is safe to try. Scope: weights add data, a starting load per user and exercise, but no design pattern, and the patterns are what the course grades. |
 | – | Added: an offline mode with a fake generator | Tests and examiners need no API key. |
 
 ## Metrics
@@ -99,7 +149,7 @@ Measured on 7.12.2026 on commit `32882d8`, with the commands shown. Every number
 | Cohesion | `cohesion -d src/fitness` | report and discuss | from 0 % (classes without state) to 100 %; `TrainingService` 40 % |
 | Testability | `pytest --cov=fitness.domain --cov=fitness.application --cov-branch` | at least 85 %, 0 patched tests | **met**: 100 % of 245 statements and 48 branches, 194 tests, 0 patched |
 | Documentation | the class diagrams generated with `pyreverse`, compared with [ARCHITECTURE.md §10](ARCHITECTURE.md#10-design) | no unexplained difference | *open (B)* |
-| Own metrics | `scripts/evaluate.py` with the real LLM: first-try validity, first-try adherence to the rules' decisions, what the check chain adds | report | *open (B)* |
+| Own metrics | `scripts/evaluate.py` with the real LLM: first-try validity, first-try adherence to the rules' decisions, what the check chain adds | report | **measured** with `gemini-3.5-flash-lite` on 7.12.2026 ([results](docs/evaluation-langchain.json)): first-try validity 17 of 20 (85 %); first-try adherence 10 of 10 (100 %); accepted within 3 attempts 30 of 30 (100 %), against 27 of 30 (90 %) on attempt 1. All 4 rejections came from the `WorkoutPlan` model's own validation, none from the four checks. 2 calls were repeated because Gemini was overloaded and are not counted. The fake generator as a baseline: 20 of 20 and 10 of 10 |
 
 ### Scalability
 
@@ -169,13 +219,37 @@ Three things explain every value below 100 %:
 - **194 tests in all**, and all of them pass without an API key and with no network but the computer's own (`unshare -rn`, loopback only). With `--cov=fitness`, the whole app is covered to 99 %.
 - **The tests catch bugs.** For the logic, typical bugs were planted in throwaway copies: every one made a test fail (for example 15 in the fake generator and 5 in `SessionCountCheck`).
 
+## Foreign resources
+
+Everything the project uses that its authors did not write. Versions as pinned in `pyproject.toml`; their own dependencies, such as LangGraph and httpx, are pinned in `constraints.txt`.
+
+| Resource | Version | Licence | Used for |
+|---|---|---|---|
+| [LangChain](https://github.com/langchain-ai/langchain) | 1.5.2 | MIT | the agent in `adapters/langchain_generator.py`: `create_agent`, tools, structured output |
+| [langchain-google-genai](https://github.com/langchain-ai/langchain-google) | 4.5.3 | MIT | LangChain's connection to Gemini; it uses Google's `google-genai` 3.6.1 (Apache-2.0) |
+| [Pydantic](https://github.com/pydantic/pydantic) | 2.14.4 | MIT | the data types in `domain/models.py` and their validation |
+| [Streamlit](https://github.com/streamlit/streamlit) | 1.67.0 | Apache-2.0 | the screens in `ui/app.py`, and `AppTest` for testing them |
+| [pytest](https://github.com/pytest-dev/pytest), [pytest-cov](https://github.com/pytest-dev/pytest-cov) | 9.2.0, 7.1.0 | MIT | tests and test coverage |
+| [import-linter](https://github.com/import-linter/import-linter) | 2.17 | BSD | the import rules; its library grimp (3.20, BSD) builds the import graph for `scripts/coupling.py` |
+| [pylint](https://github.com/pylint-dev/pylint) | 4.1.5 | GPL-2.0-or-later | `pyreverse` for the class diagrams, and the check for copied code |
+| [cohesion](https://github.com/mschwager/cohesion) | 1.2.0 | GPL-3.0 | the cohesion metric |
+| setuptools | 84.2.1 | | building and installing the project |
+| Python standard library | 3.12 to 3.14 | PSF | among others `sqlite3` for the database, `logging`, `json`, `tomllib` |
+| Google Gemini API | `gemini-3.5-flash-lite`, free tier | Google's terms | writing plans in LLM mode, with a key from Google AI Studio; not needed in fake mode |
+| GitHub, GitHub Actions | `actions/checkout` 7.0.1, `actions/setup-python` 7.1.0 | | the repository and CI |
+| Mermaid | | MIT | the diagrams in `ARCHITECTURE.md`, drawn by GitHub |
+| Claude Opus 5.5 (Anthropic), in Claude Code and the Claude desktop app | | Anthropic's terms | AI assistance; every use is logged in [AI_USAGE.md](AI_USAGE.md) |
+| Course slides and our proposal | | | the requirements; in `docs/` |
+
+The exercise list in `adapters/catalogue.json` was written for this project with AI help (see `AI_USAGE.md`), from common exercises, not copied from a source.
+
 ## Status
 
 Updated 7.12.2026.
 
 **Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 194 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the reports on scalability, coupling, cohesion and testability are in [Metrics](#metrics).
 
-**Next.** B's part of the documentation and metrics: the generated diagrams, `scripts/evaluate.py` and the README sections for examiners, and the reason for leaving out weights. A checks the sequence diagram against the code once more. Last, together: the AI Usage Card and a test install from a fresh clone.
+**Next.** B's part of the documentation and metrics: the generated diagrams and the README sections for examiners. A checks the sequence diagram against the code once more. Last, together: the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -197,9 +271,9 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | | **Documentation** | | | |
 | 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B5 builds the LangChain adapter it marks as coming |
 | 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the diagrams generated from the code are open |
-| 11 | How to install, start and use the program; fake mode needs no API key | slides, spec | B | **Open**: the app starts with `streamlit run src/fitness/ui/app.py`; the README section is open |
-| 12 | All foreign resources stated: libraries, tools, services | slides, spec | B | **Open** |
-| 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Partly**: [Changes since the proposal](#changes-since-the-proposal); the reason for leaving out weights is missing; B adds it |
+| 11 | How to install, start and use the program; fake mode needs no API key | slides, spec | B | **Done**: [Install and run](#install-and-run) |
+| 12 | All foreign resources stated: libraries, tools, services | slides, spec | B | **Done**: [Foreign resources](#foreign-resources) |
+| 13 | Changes since the proposal: GitHub instead of GitLab, the rules decide instead of the agent, no weights | spec §1 | A5 | **Done**: [Changes since the proposal](#changes-since-the-proposal) |
 | 14 | AI use cited, with its use cases | slides | both | **Partly**: `AI_USAGE.md` has a row per task; the "Changed by human" column is empty |
 | 15 | AI Usage Card in the repository | slides, spec | both | **Open** |
 | | **Metrics** (measured, never estimated; spec §12) | | | |
@@ -208,7 +282,7 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Done** (7.12.2026): 100 % of 245 statements and 48 branches, 194 tests, 0 patched; [report](#testability) |
 | 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Done** (7.12.2026): 4 rules kept, 0 broken; every dependency points to a more stable package; [report](#coupling) |
 | 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Done** (7.12.2026): from 0 % (no state) to 100 %, `TrainingService` 40 %, discussed; [report](#cohesion) |
-| 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Open**: needs a Gemini key and quota |
+| 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Done**: [Metrics](#metrics) |
 | | **Definition of done** (spec §14) | | | |
 | 22 | Tests and import rules pass in CI | spec | all | **Done** |
 | 23 | A fresh clone runs in fake mode by following this README | spec | both | **Open** |
@@ -317,3 +391,15 @@ Among the files that existed at `v1`, only `bootstrap.py` changed: one import, a
 
 The new section [Metrics](#metrics) reports scalability, coupling, cohesion and testability, measured on commit `32882d8` with the commands it shows. In short: the scalability experiment changed only `bootstrap.py` among the old files; the 4 import rules hold, and every dependency points to a more stable package; cohesion runs from 0 % for classes without state to 100 %, with `TrainingService` at 40 % because its read methods only pass through to the repository; coverage of the logic is 100 % with 0 patched tests. All 194 tests also pass with no network but loopback. Documentation and the own metrics are B's and still open.
 
+
+### 7.12.2026: The evaluation script, and why no weights
+
+`scripts/evaluate.py` measures the own metrics with the real LLM: first-try validity over 20 new plans for profiles that cover every goal, experience level and number of days and five equipment choices; first-try adherence over 10 scripted feedback rounds that use all four of the rules' decisions; and what the check chain adds, up to 3 attempts per case as in the app, with every check run on its own so one answer can fail several. An answer that breaks the `WorkoutPlan` model's own rules counts as its own category. Provider trouble is not counted, because it says nothing about the model: an overloaded Gemini (503) gets the same call again after 30 s, 1 min and 2 min, and if it stays overloaded or the quota is used up, the run stops. Results are saved after every case to `docs/evaluation-langchain.json`, so the same command later carries on. `python scripts/evaluate.py --fake` runs the fake generator as a baseline: 20 of 20 and 10 of 10 on attempt 1. The changes since the proposal now give the reason for leaving out weights: safety and scope.
+
+### 7.12.2026: Install, usage and foreign resources
+
+The README now says how to install the project, start it, use the four screens, switch to Gemini with `.streamlit/secrets.toml`, and run the tests and metrics. A new section lists every library, tool, service and other resource the authors did not write, with its version and licence; the versions and licences come from the installed packages. That is all the README sections for examiners. Next: the fresh-clone test follows only this README.
+
+### 7.12.2026: Own metrics measured with Gemini
+
+`python scripts/evaluate.py` with `gemini-3.5-flash-lite`: 17 of 20 new plans and 10 of 10 feedback rounds passed on the first attempt, and all 30 within three. Gemini followed the rules' decisions every time. All 4 rejections came from the `WorkoutPlan` model's own validation: three times an exercise with different sets or reps on different days, once more than 6 sets. The reason, passed back, was enough to fix each of them. The four checks found nothing in this run; in a first run, `KnownExerciseCheck` caught an invented exercise. That first run also showed that Gemini answers 503 when overloaded; the script now repeats such calls instead of counting them against the model, and the results above come from a fresh run after that fix.

@@ -1,0 +1,3458 @@
+{
+ "generator": "langchain",
+ "model": "google_genai:gemini-3.5-flash-lite",
+ "cases": {
+  "new-01": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 1
+  },
+  "new-02": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 4,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_fly",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-03": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 4,
+          "reps": 25
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-04": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 4,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_glute_bridge",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 4,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_glute_bridge",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-05": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [
+      "WorkoutPlan validation"
+     ],
+     "reason": "No plan was delivered: StructuredOutputValidationError: Failed to parse structured output for tool 'WorkoutPlan': Failed to parse data to WorkoutPlan: 1 validation error for WorkoutPlan\n  Value error, barbell_floor_press must have the same sets and reps everywhere [type=value_error, input_value={'sessions': [{'exercises.\u2026"
+    },
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_rollout",
+          "sets": 3,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 3,
+          "reps": 15
+         },
+         {
+          "exercise_id": "hanging_knee_raise",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 3,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_glute_bridge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 3,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_lateral_raise",
+          "sets": 3,
+          "reps": 12
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "hanging_knee_raise",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-06": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 4,
+          "reps": 25
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 4,
+          "reps": 30
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "push_up",
+          "sets": 5,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "superman",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "floor_triceps_dip",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "bicycle_crunch",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "side_lunge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 4,
+          "reps": 25
+         },
+         {
+          "exercise_id": "lying_leg_raise",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 4,
+          "reps": 30
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "wide_push_up",
+          "sets": 5,
+          "reps": 15
+         },
+         {
+          "exercise_id": "diamond_push_up",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "reverse_snow_angel",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "floor_triceps_dip",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "bicycle_crunch",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 4,
+          "reps": 25
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 4,
+          "reps": 30
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "push_up",
+          "sets": 5,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "prone_y_raise",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "floor_triceps_dip",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "lying_leg_raise",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "bicycle_crunch",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-07": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 5,
+          "reps": 8
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 1
+  },
+  "new-08": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "pull_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "hanging_knee_raise",
+          "sets": 5,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 5,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 5,
+          "reps": 15
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 5,
+          "reps": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-09": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 3,
+          "reps": 20
+         },
+         {
+          "exercise_id": "barbell_rollout",
+          "sets": 3,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 3,
+          "reps": 20
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 25
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_floor_fly",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_lateral_raise",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 3,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 3,
+          "reps": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-10": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 3,
+          "reps": 6
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 2,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 3,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 3,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 3,
+          "reps": 12
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 2,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 3,
+          "reps": 6
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 2,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 3,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 3,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 3,
+          "reps": 8
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 3,
+          "reps": 12
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 2,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-11": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [
+      "WorkoutPlan validation"
+     ],
+     "reason": "No plan was delivered: StructuredOutputValidationError: Failed to parse structured output for tool 'WorkoutPlan': Failed to parse data to WorkoutPlan: 1 validation error for WorkoutPlan\n  Value error, bodyweight_squat must have the same sets and reps everywhere [type=value_error, input_value={'sessions': [{'exercises...e\u2026"
+    },
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "push_up",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "superman",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "lying_leg_raise",
+          "sets": 4,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "wide_push_up",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "prone_y_raise",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "reverse_snow_angel",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "bicycle_crunch",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "side_lunge",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 4,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "push_up",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "superman",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "lying_leg_raise",
+          "sets": 4,
+          "reps": 12
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-12": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 4,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "superman",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_floor_fly",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_lateral_raise",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 4,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "superman",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_floor_fly",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_lateral_raise",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "lying_leg_raise",
+          "sets": 4,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "bicycle_crunch",
+          "sets": 4,
+          "reps": 20
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 4,
+          "reps": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-13": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 5,
+          "reps": 12
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 5,
+          "reps": 8
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-14": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_rollout",
+          "sets": 4,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 5,
+          "reps": 12
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 4,
+          "reps": 12
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-15": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "hanging_knee_raise",
+          "sets": 3,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 4,
+          "reps": 12
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 3,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 4,
+          "reps": 15
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 3,
+          "reps": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-16": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "wide_push_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "diamond_push_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "floor_triceps_dip",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dead_bug",
+          "sets": 5,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 6,
+          "reps": 10
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 6,
+          "reps": 10
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 6,
+          "reps": 12
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 6,
+          "reps": 15
+         },
+         {
+          "exercise_id": "lying_leg_raise",
+          "sets": 6,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "push_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "wide_push_up",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "floor_triceps_dip",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "bicycle_crunch",
+          "sets": 5,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 6,
+          "reps": 10
+         },
+         {
+          "exercise_id": "side_lunge",
+          "sets": 6,
+          "reps": 10
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 6,
+          "reps": 12
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 6,
+          "reps": 15
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 6,
+          "reps": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-17": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [
+      "no plan delivered"
+     ],
+     "reason": "No plan was delivered: StructuredOutputValidationError: Failed to parse structured output for tool 'WorkoutPlan': Failed to parse data to WorkoutPlan: 4 validation errors for WorkoutPlan\nsessions.3.exercises.0.sets\n  Input should be less than or equal to 6 [type=less_than_equal, input_value=8, input_type=int]\n    For fur\u2026"
+    },
+    {
+     "failed": [
+      "WorkoutPlan validation"
+     ],
+     "reason": "No plan was delivered: StructuredOutputValidationError: Failed to parse structured output for tool 'WorkoutPlan': Failed to parse data to WorkoutPlan: 1 validation error for WorkoutPlan\n  Value error, dumbbell_row must have the same sets and reps everywhere [type=value_error, input_value={'sessions': [{'exercises...l_rai\u2026"
+    },
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 4,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_lateral_raise",
+          "sets": 5,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 4,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 5,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 5,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_lateral_raise",
+          "sets": 5,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_overhead_triceps_extension",
+          "sets": 4,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-18": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "pull_up",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 5,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 6,
+          "reps": 25
+         },
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "hanging_knee_raise",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "pull_up",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 5,
+          "reps": 25
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 5,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 6,
+          "reps": 25
+         },
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 5,
+          "reps": 25
+         },
+         {
+          "exercise_id": "hanging_knee_raise",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "calf_raise",
+          "sets": 4,
+          "reps": 25
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "pull_up",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "wide_push_up",
+          "sets": 5,
+          "reps": 20
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 6,
+          "reps": 25
+         },
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 5,
+          "reps": 20
+         },
+         {
+          "exercise_id": "mountain_climber",
+          "sets": 5,
+          "reps": 30
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 4,
+          "reps": 20
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-19": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 6
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 6
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 4,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 4,
+          "reps": 8
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "new-20": {
+   "kind": "new",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 4,
+          "reps": 12
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 4,
+          "reps": 8
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 4,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_curl",
+          "sets": 4,
+          "reps": 12
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-01: pain on one exercise": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_lunge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-02: pain on two exercises": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "lunge",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "side_lunge",
+          "sets": 2,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "lunge",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "side_lunge",
+          "sets": 2,
+          "reps": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-03: one set missed": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 5,
+          "reps": 5
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_rollout",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 5,
+          "reps": 5
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_rollout",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-04: too hard": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "superman",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "diamond_push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "reverse_snow_angel",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "wide_push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 2,
+          "reps": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-05: everything too easy": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 11
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 11
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 11
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 11
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-06: pain, too hard and too easy": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 5,
+          "reps": 5
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_rollout",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 4,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 5,
+          "reps": 6
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_curl",
+          "sets": 5,
+          "reps": 5
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_front_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_goblet_squat",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_rollout",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-07: everything fine": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 2,
+          "reps": 15
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "kettlebell_goblet_squat",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_floor_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pull_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_swing",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_press",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_russian_twist",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "chin_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "kettlebell_row",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 2,
+          "reps": 15
+         },
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 2,
+          "reps": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-08: pain now and pain in an earlier round": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_floor_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_row",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_romanian_deadlift",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "dumbbell_shoulder_press",
+          "sets": 3,
+          "reps": 10
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 3,
+          "reps": 10
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-09: a set missed everywhere": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "bodyweight_squat",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "push_up",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "superman",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "glute_bridge",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "pike_push_up",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "crunch",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "diamond_push_up",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "reverse_snow_angel",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "wide_push_up",
+          "sets": 1,
+          "reps": 15
+         },
+         {
+          "exercise_id": "lunge",
+          "sets": 1,
+          "reps": 15
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  },
+  "feedback-10: pain on the main lift": {
+   "kind": "feedback",
+   "attempts": [
+    {
+     "failed": [],
+     "reason": null,
+     "plan": {
+      "sessions": [
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_glute_bridge",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 5,
+          "reps": 5
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_glute_bridge",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 5,
+          "reps": 5
+         }
+        ]
+       },
+       {
+        "exercises": [
+         {
+          "exercise_id": "barbell_glute_bridge",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_floor_press",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_row",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_deadlift",
+          "sets": 5,
+          "reps": 5
+         },
+         {
+          "exercise_id": "barbell_overhead_press",
+          "sets": 5,
+          "reps": 5
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "overloaded_calls_repeated": 0
+  }
+ }
+}
