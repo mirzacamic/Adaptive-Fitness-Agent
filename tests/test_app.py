@@ -144,7 +144,7 @@ def test_the_app_file_starts_on_its_own(tmp_path):
         "assert not at.exception, at.exception\n"
         "print(at.title[0].value, '|', at.header[0].value)\n"
     )
-    environment = {**os.environ, "FITNESS_DB": str(tmp_path / "fitness.db")}
+    environment = {**os.environ, "FITNESS_DB": str(tmp_path / "fitness.db"), "PLAN_GENERATOR": "fake"}
 
     command = [sys.executable, "-c", script, str(APP_FILE)]
     result = subprocess.run(command, cwd=tmp_path, env=environment, capture_output=True, text=True)

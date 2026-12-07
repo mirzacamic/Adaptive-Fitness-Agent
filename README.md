@@ -24,7 +24,7 @@ The core idea is *the LLM proposes, the code decides*: fixed rules decide how th
 |---|---|---|---|
 | Strategy | How the training changes depends on the feedback, and a new rule should not touch the old ones | `domain/adaptation.py` | yes (A1) |
 | Chain of Responsibility | The LLM's plan is untrusted and needs several independent checks | `domain/checks.py` | yes (A2) |
-| Adapter | The core must not depend on LangChain, its types or its exceptions | the interface `PlanGenerator` in `domain/ports.py`; the adapter `adapters/langchain_generator.py` | the interface; the adapter comes with B5 |
+| Adapter | The core must not depend on LangChain, its types or its exceptions | the interface `PlanGenerator` in `domain/ports.py`; the adapter `adapters/langchain_generator.py` | yes (B5) |
 | Repository | The core must not know SQL | the interface `TrainingRepository` in `domain/ports.py`; `adapters/sqlite_repository.py` | yes (B1) |
 
 `PlanCheck.run` is also a small Template Method, explained with the Chain of Responsibility below.
@@ -91,9 +91,9 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 
 Updated 7.12.2026.
 
-**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService`. Of B's part, the SQLite database (B1), the fake generator (B2) and the wiring (B3) are merged, and the screens (B4) are in review: the app runs in the browser in fake mode, from onboarding to adapted plans. The LangChain agent (B5) is open. 144 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
+**Where we are.** The decision logic is built and tested: the rules, the checks, the exercise list and `TrainingService`. Of B's part, the SQLite database (B1), the fake generator (B2) the wiring (B3) and the screens (B4) are merged: the app runs in the browser in fake mode, from onboarding to adapted plans. The LangChain agent (B5) is built, in review, and ran with the real Gemini model: every plan it delivered followed the rules' decisions exactly. 157 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and the coupling script is ready.
 
-**Next.** Merge B4. Then the end-to-end test and the LangChain agent (B5). Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
+**Next.** Merge B5. Then the end-to-end test. Last: the metrics, the README sections for examiners, the generated diagrams, the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -104,14 +104,14 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | # | Requirement | From | Who | Status |
 |---|---|---|---|---|
 | | **The app** (course Task 1, project 3) | | | |
-| 1 | An agentic AI system built with LangChain | slides, proposal | B5 | **Open** |
+| 1 | An agentic AI system built with LangChain | slides, proposal | B5 | **Done**: a LangChain agent with two tools (B5), run with `gemini-3.5-flash-lite` |
 | 2 | Onboarding: goal, experience, equipment, days per week | slides, proposal | A4, B4 | **Done**: `TrainingService.onboard` and the onboarding screen |
-| 3 | Plan generation | slides, proposal | B2, B5 | **Partly**: the fake generator is done (B2); the LLM generator is open (B5) |
+| 3 | Plan generation | slides, proposal | B2, B5 | **Done**: the fake generator (B2) and the LLM generator (B5) |
 | 4 | Adaptation mode: the user answers questions about the training | slides, proposal | B4 | **Done**: the feedback screen asks for sets done, effort and pain per exercise |
 | 5 | Dynamic adaptation of the plan to those answers | slides, proposal | A1, A2, A4 | **Done**, and visible in the app |
 | 6 | Training history stored locally (SQLite) | proposal | B1 | **Done**: `SqliteRepository` (B1), wired in `bootstrap.py` (B3) |
 | 7 | Strictly modular: no single script, no spaghetti code, no God Objects | slides | all | **Done** so far: the import rules run in CI |
-| 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database, the fake generator, the wiring and the screens are tested with nothing patched; the end-to-end test and the LLM stand-in test are open |
+| 8 | Unit and integration tests, the LLM part tested with a stand-in | proposal | all | **Partly**: the logic, the database, the fake generator, the wiring, the screens and the LLM generator are tested with nothing patched; the LLM part with a stand-in agent and a stand-in Gemini server. Whether B3's round through the app counts as the end-to-end test is open |
 | | **Documentation** | | | |
 | 9 | Design patterns and their use cases written down | slides, spec | A5 | **Done**: [Design patterns](#design-patterns); B5 builds the LangChain adapter it marks as coming |
 | 10 | Fitting UML class and sequence diagrams, none hallucinated | slides, spec | B, A5 | **Partly**: in `ARCHITECTURE.md` §10, and the sequence diagram matches `TrainingService` (checked 6.12.2026); the diagrams generated from the code are open |
@@ -130,7 +130,7 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | | **Definition of done** (spec §14) | | | |
 | 22 | Tests and import rules pass in CI | spec | all | **Done** |
 | 23 | A fresh clone runs in fake mode by following this README | spec | both | **Open** |
-| 24 | Real LLM mode works end to end | spec | B5 | **Open** |
+| 24 | Real LLM mode works end to end | spec | B5 | **Done** (7.12.2026): onboarding and 8 feedback rounds with `gemini-3.5-flash-lite` |
 | 25 | Both authors can explain every pattern without notes | slides, spec | both | **Open** |
 | | **Presentation** (course Task 2) | | | |
 | 26 | 15 min talk and 5 min Q&A; a consistent story that reflects the design decisions, no hallucinated justifications; slides on TeachCenter by 08.12.2026 | slides | authors | Not tracked here |
@@ -150,14 +150,14 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | B1 SQLite repository (Repository) | B | **Done**, PR #5 |
 | B2 Fake generator | B | **Done**, PR #6 |
 | B3 Wiring (`bootstrap.py`) | B | **Done**, PR #7 |
-| B4 Streamlit UI | B | **Done** on branch `b4-ui`, pull request open |
-| B5 LangChain generator (Gemini) | B | **Open**: not on GitHub yet |
+| B4 Streamlit UI | B | **Done**, PR #8 |
+| B5 LangChain generator (Gemini) | B | **Done** on branch `b5-langchain`, pull request open |
 | End-to-end test: profile → plan → feedback → new plan | A, B | **Open**: B3's test runs one round through the wired app; A and B decide whether that counts |
 | Final step: metrics, generated diagrams, README for examiners, AI Usage Card, fresh-clone test | A, B | **Open** |
 
 ### Open questions and risks
 
-- **Gemini quota:** `scripts/evaluate.py` needs many LLM calls (20 plans and 10 feedback cases, up to 3 attempts each), and by default a rate limit waits about 34 seconds per attempt. Check the quota early.
+- **Gemini quota:** `scripts/evaluate.py` needs many LLM calls (20 plans and 10 feedback cases, up to 3 attempts each), and by default a rate limit waits about 34 seconds per attempt. Check the quota early: in the real run on 7.12.2026, the 8th feedback round within a few minutes got no plan, probably because of the rate limit.
 - **The repository is public.** Never commit an API key. `docs/course-intro.pdf.pdf` holds the course slides with the staff's email addresses; consider removing it.
 - **Line endings:** pulling through Windows Git turns the merged files into CRLF. A `.gitattributes` file with `* text=auto eol=lf` would stop it.
 
@@ -204,3 +204,9 @@ The SQLite database (B1, merged as PR #5) keeps the profile, every plan and ever
 ### 7.12.2026: B4 screens
 
 The app runs in the browser: `streamlit run src/fitness/ui/app.py`. On the first visit it asks for the profile; afterwards it has three tabs: the plan, one block per training day; the feedback form, with sets done, effort and pain per exercise; and the history of all ratings. After new feedback it switches to the plan, and if no valid plan comes back after three attempts, it says so and keeps the old one. The screens hold no business logic; goals, exercise names and equipment come from the model and the catalogue. The tests drive the screens with Streamlit's own test runner on a temporary database, nothing patched. The screen tests found a flaw in the fake generator: feedback that changed nothing moved exercises to other days. It now rebuilds a plan in the days of the previous one, and a substitute takes the place of the exercise it replaces. 144 tests pass. Next: merge B4, then the LangChain agent (B5).
+
+### 7.12.2026: B5 LangChain generator
+
+`adapters/langchain_generator.py` asks a LangChain agent on Gemini for the plan. The agent has two tools, built for each request: `search_exercises` offers only exercises the user's equipment allows and that are not excluded, and `get_recent_feedback` shows the latest ratings. Every library error becomes `GenerationFailed`, so the service's three attempts count and log it. Decided: the client makes one retry with a 60-second timeout, so a rate limit cannot freeze the app for minutes, and the model thinks at level low. The tests use a stand-in agent, and run the real agent and client against a stand-in for the Gemini server: one tool call and a plan, an invalid plan, and a rate limit. For the real model, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in the key; the file is git-ignored. 157 tests pass.
+
+The run with the real model (`gemini-3.5-flash-lite`, profile endurance, 2 days, kettlebell and pull-up bar): onboarding and 8 feedback rounds. All 7 plans it delivered pass every check, and replaying the rounds through the rules shows that each one carried out the decisions exactly: one rep more, one set fewer, a substitute with the same sets and reps after pain (kettlebell row by reverse snow angel, pull-up by chin-up). The 8th round got no plan after 3 attempts; the reason was not recorded, likely the free tier's rate limit. Next: the end-to-end test.

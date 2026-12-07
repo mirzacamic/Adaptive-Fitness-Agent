@@ -13,6 +13,8 @@ from importlib.resources import files
 import pytest
 
 from fitness.adapters.fake_generator import FakePlanGenerator
+from fitness.adapters.langchain_generator import LangChainPlanGenerator
+from fitness.adapters.sqlite_repository import SqliteRepository
 from fitness.bootstrap import build_check_chain, build_generator, build_policy, build_service, load_catalogue
 from fitness.domain.models import (
     Decision,
@@ -46,13 +48,20 @@ def test_catalogue_has_every_exercise_in_the_file():
     assert [catalogue.get(entry["id"]).name for entry in entries] == [entry["name"] for entry in entries]
 
 
-def test_fake_generator_by_name():
-    assert isinstance(build_generator("fake", load_catalogue()), FakePlanGenerator)
+def test_fake_generator_is_the_default(tmp_path):
+    repository = SqliteRepository(tmp_path / "fitness.db")
+
+    for settings in ({}, {"PLAN_GENERATOR": "fake"}):
+        assert isinstance(build_generator(settings, load_catalogue(), repository), FakePlanGenerator)
 
 
-def test_langchain_generator_is_not_built_yet():
-    with pytest.raises(NotImplementedError, match="B5"):
-        build_generator("langchain", load_catalogue())
+def test_langchain_generator_needs_a_model(tmp_path):
+    repository = SqliteRepository(tmp_path / "fitness.db")
+    settings = {"PLAN_GENERATOR": "langchain", "LLM_MODEL": "google_genai:gemini-3.5-flash-lite"}
+
+    assert isinstance(build_generator(settings, load_catalogue(), repository), LangChainPlanGenerator)
+    with pytest.raises(ValueError, match="needs LLM_MODEL"):
+        build_generator({"PLAN_GENERATOR": "langchain"}, load_catalogue(), repository)
 
 
 def test_unknown_generator_is_refused_with_the_choices(tmp_path):
