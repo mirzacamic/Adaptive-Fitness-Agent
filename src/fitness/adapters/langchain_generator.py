@@ -31,7 +31,10 @@ SYSTEM_PROMPT = """You write workout plans for a fitness app. The user message i
 Rules:
 - Write exactly one session per training day: as many sessions as profile.days_per_week.
 - Use only exercise ids that search_exercises returns. Muscle groups: {muscle_groups}.
-- Without targets, compose a plan that fits the goal, the experience and the equipment.
+- Without targets, compose a plan that fits the goal, the experience and the equipment. Up to 3 training days
+  a week, make every session full body; from 4 training days, alternate upper-body and lower-body sessions.
+  Size each session by its total number of sets: about 20 for beginner, 25 for intermediate and 30 for advanced
+  users, with at most 10 exercises. Put the main compound exercises first.
 - With targets, follow every target exactly: an exercise whose decision is hold, progress or deload appears with
   exactly the target's sets and reps.
 - An exercise whose decision is replace, and every exercise in excluded, must not appear. Give each replaced

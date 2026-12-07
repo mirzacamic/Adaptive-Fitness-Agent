@@ -91,9 +91,9 @@ Each pattern above solves a problem we can name, and we add none without one. `T
 
 Updated 7.12.2026.
 
-**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 158 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and coupling, cohesion and testability are measured; their reports are open.
+**Where we are.** The app is complete. A's rules, checks, exercise list and `TrainingService`, and B's SQLite database, fake generator, wiring, screens and LangChain agent are merged. It runs in the browser from onboarding to adapted plans, in fake mode and with the real Gemini model, where every plan it delivered followed the rules' decisions exactly. 184 tests pass, and CI is green on every pull request. Of the graded documentation and metrics, the sections on the architecture, the patterns and the changes since the proposal are written, and coupling, cohesion and testability are measured; their reports are open.
 
-**Next.** Merge the cleanup of the copied plan helper, then tag `v1` and run the scalability experiment; after the tag, nothing else may change in `src/`. Alongside: the metric reports, the generated diagrams, `scripts/evaluate.py`, the README sections for examiners, the AI Usage Card and a test install from a fresh clone.
+**Next.** Merge the cleanup of the copied plan helper and the full workouts, in this order, then tag `v1` and run the scalability experiment; after the tag, nothing else may change in `src/`. Alongside: the metric reports, the generated diagrams, `scripts/evaluate.py`, the README sections for examiners, the AI Usage Card and a test install from a fresh clone.
 
 **Keeping this current.** After every task, update the two tables below, tick `IMPLEMENTATION_PLAN.md` (and `TODO_A.md` for A's tasks), add a dated entry to the progress log at the bottom, and add a row to `AI_USAGE.md`.
 
@@ -106,7 +106,7 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | | **The app** (course Task 1, project 3) | | | |
 | 1 | An agentic AI system built with LangChain | slides, proposal | B5 | **Done**: a LangChain agent with two tools (B5), run with `gemini-3.5-flash-lite` |
 | 2 | Onboarding: goal, experience, equipment, days per week | slides, proposal | A4, B4 | **Done**: `TrainingService.onboard` and the onboarding screen |
-| 3 | Plan generation | slides, proposal | B2, B5 | **Done**: the fake generator (B2) and the LLM generator (B5) |
+| 3 | Plan generation | slides, proposal | B2, B5 | **Done**: the fake generator (B2) and the LLM generator (B5); full workouts with a weekly split since 7.12.2026 |
 | 4 | Adaptation mode: the user answers questions about the training | slides, proposal | B4 | **Done**: the feedback screen asks for sets done, effort and pain per exercise |
 | 5 | Dynamic adaptation of the plan to those answers | slides, proposal | A1, A2, A4 | **Done**, and visible in the app |
 | 6 | Training history stored locally (SQLite) | proposal | B1 | **Done**: `SqliteRepository` (B1), wired in `bootstrap.py` (B3) |
@@ -123,7 +123,7 @@ Sources: *slides* = `docs/course-intro.pdf.pdf`, *proposal* = `docs/proposal.pdf
 | | **Metrics** (measured, never estimated; spec §12) | | | |
 | 16 | Scalability: add `SessionCountCheck`, and only `bootstrap.py` changes among the old files | slides | A5, one line by B | **Open**: done last |
 | 17 | Documentation: the generated diagrams compared with the spec | slides | B | **Open** |
-| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (7.12.2026, 158 tests); the report is open |
+| 18 | Testability: coverage of the logic at least 85 %, 0 patched tests | slides | A5 | **Partly**: 100 % branch coverage, 0 patched (7.12.2026, 184 tests); the report is open |
 | 19 | Coupling: `lint-imports` and `scripts/coupling.py` | slides | A5 | **Partly**: measured with every package on 7.12.2026; the report is open |
 | 20 | Cohesion: `cohesion -d src/fitness`, with a discussion | slides | A5 | **Partly**: measured on 7.12.2026; the report and its discussion are open |
 | 21 | At least two own metrics: `scripts/evaluate.py` with the real LLM | slides | B | **Open**: needs a Gemini key and quota |
@@ -148,7 +148,7 @@ Details and checkboxes: `IMPLEMENTATION_PLAN.md` (both coders) and `TODO_A.md` (
 | A4 `TrainingService` | A | **Done**, PR #3 |
 | A5 Metrics, README sections on patterns and on changes since the proposal | A | **Partly**: the README sections and `scripts/coupling.py` are done (PR #4), and the copied plan helper is gone (branch `a5-one-plan-helper`); the metric reports and the scalability experiment are open |
 | B1 SQLite repository (Repository) | B | **Done**, PR #5 |
-| B2 Fake generator | B | **Done**, PR #6 |
+| B2 Fake generator | B | **Done**, PR #6; first plans rebuilt as full workouts (branch `real-workouts`) |
 | B3 Wiring (`bootstrap.py`) | B | **Done**, PR #7 |
 | B4 Streamlit UI | B | **Done**, PR #8 |
 | B5 LangChain generator (Gemini) | B | **Done**, PR #9 |
@@ -214,3 +214,7 @@ The run with the real model (`gemini-3.5-flash-lite`, profile endurance, 2 days,
 ### 7.12.2026: One plan helper instead of three copies
 
 The rules, the checks and the screens each had their own copy of the loop that lists every exercise of a plan once, and pylint's duplicate-code check flagged it: the course names Cut-and-Paste Programming as an anti-pattern. It is now one method, `WorkoutPlan.distinct_exercises()`, and the check finds no copies. This had to happen before the tag `v1`, because the scalability experiment counts every change to `src/` after it. 158 tests pass. Coupling, cohesion and coverage are measured on the complete app; the reports follow.
+
+### 7.12.2026: Full workouts instead of two exercises a day
+
+The fake generator, which the app uses without an API key, took one exercise per muscle group and dealt the six onto the training days: with three days, two exercises a day. It now writes full workouts. Up to three days a week, every day is the same full-body session; from four days, upper-body and lower-body days alternate. A session fills a template of muscle groups, the most important first and with the user's own equipment before bodyweight exercises, until the next exercise would exceed 20, 25 or 30 sets for a beginner, an intermediate or an advanced user. A beginner who wants muscle and owns nothing gets six exercises: bodyweight squat, push-up, superman, glute bridge, pike push-up and crunch, 3×10 each. Strength stays 5×5, but bodyweight exercises get 3×10, because they cannot get heavier. Later plans keep every exercise on its days, and a substitute takes the replaced exercise's place on all of them. The exercise list grew from 31 to 46 with the staples it lacked (front squat, goblet squat, kettlebell swing, overhead press, glute bridges, calf raise and more), still one piece of equipment each, and each muscle group lists its main lift first. The LLM's prompt asks for the same structure, and a test keeps its numbers in step with the fake generator. These are project defaults, not training advice. 184 tests pass; 15 bugs planted in a copy of the generator all make a test fail.
