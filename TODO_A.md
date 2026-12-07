@@ -59,7 +59,7 @@ Write every measured result into the README. Report only real numbers.
 - [ ] **Coupling:** run `lint-imports` and a small script, `scripts/coupling.py`, that shows how many modules depend on each package.
 - [ ] **Cohesion:** run `cohesion -d src/fitness` and write a short discussion of the result.
 - [ ] **Testability:** test coverage of the logic should be at least 85 %, with 0 tests that patch code.
-- [ ] **Scalability (do this last):** tag `v1`, then add a new check, `SessionCountCheck`, in a new file and register it with one line in `bootstrap.py` (tell B). Then show with `git diff --stat v1 -- src/` that `bootstrap.py` is the only old file that changed.
+- [x] **Scalability (do this last):** tag `v1`, then add a new check, `SessionCountCheck`, in a new file and register it with one line in `bootstrap.py` (tell B). Then show with `git diff --stat v1 -- src/` that `bootstrap.py` is the only old file that changed.
 - [ ] README: the design patterns and where each one is used; the changes since the proposal (GitHub instead of GitLab, the rules decide instead of the agent, no weights).
 - [ ] Check that the sequence diagram in `ARCHITECTURE.md` §10 still matches what `TrainingService` does.
 - [ ] Be able to explain without notes: Strategy, Chain of Responsibility and Template Method (yours), plus Adapter and Repository (B's).

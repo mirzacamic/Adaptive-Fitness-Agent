@@ -22,6 +22,7 @@ from fitness.domain.catalogue import ExerciseCatalogue
 from fitness.domain.checks import EquipmentCheck, KnownExerciseCheck, PlanCheck, TargetCheck
 from fitness.domain.models import Exercise
 from fitness.domain.ports import PlanGenerator, TrainingRepository
+from fitness.domain.session_count_check import SessionCountCheck
 
 DEFAULT_DB = "fitness.db"
 GENERATORS = ("fake", "langchain")
@@ -40,7 +41,7 @@ def build_policy() -> AdaptationPolicy:
 
 def build_check_chain(catalogue: ExerciseCatalogue) -> PlanCheck:
     """The plan checks (Chain of Responsibility), in the order they run. A new check is one more link here."""
-    return KnownExerciseCheck(catalogue, EquipmentCheck(catalogue, TargetCheck()))
+    return KnownExerciseCheck(catalogue, EquipmentCheck(catalogue, TargetCheck(SessionCountCheck())))
 
 
 def build_generator(
