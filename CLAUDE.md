@@ -53,7 +53,7 @@ Before calling a task done, check which of these it moves, and whether the statu
 
 ## Known pitfalls
 
-- **Line endings:** pulls through Windows Git have turned merged files into CRLF. Check `git status` at the start of a task. If `git diff --ignore-cr-at-eol` is empty, `git checkout -- <files>` restores LF without losing anything.
+- **Line endings:** pulls through Windows Git have turned merged files into CRLF. Since 7.12.2026, `.gitattributes` (`* text=auto eol=lf`) should prevent it. Still check `git status` at the start of a task. If `git diff --ignore-cr-at-eol` is empty, `git checkout -- <files>` restores LF without losing anything.
 - **Lock file:** `google-genai` needs `tenacity<9.2`, so `constraints.txt` is resolved together with `langchain-google-genai`. Regenerate it only with the `uv` command in its header, in a copy of the repository.
 - **Fake generator:** keep one dose table per plan, where the first use of an exercise decides its sets and reps. Otherwise the `WorkoutPlan` validator raises a pydantic `ValidationError` that escapes instead of `GenerationFailed`.
 - **Gemini without a key:** point `GOOGLE_GEMINI_BASE_URL` at a local stand-in server and set a dummy `GOOGLE_API_KEY`. The real client and agent then run end to end (tried on 1.12.2026 with the pinned versions).
