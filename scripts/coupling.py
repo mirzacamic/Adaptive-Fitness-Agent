@@ -75,7 +75,7 @@ def _sort_key(instability: float | None) -> float:
 
 
 def markdown(parts: list[Part]) -> str:
-    """The table for the README. A dash marks an undefined instability or an empty list."""
+    """The table for docs/metrics.md. A dash marks an undefined instability or an empty list."""
     lines = [
         "| Part | Modules | Incoming (Ca) | Outgoing (Ce) | Instability | Depends on | Third-party |",
         "|---|---|---|---|---|---|---|",

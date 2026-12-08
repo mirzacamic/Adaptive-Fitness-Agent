@@ -13,3 +13,14 @@ build/
 .coverage
 .pytest_cache/
 .import_linter_cache/
+
+# our working notes and the coding agent's instructions: kept locally, not part of the submission
+/CLAUDE.md
+/IMPLEMENTATION_PLAN.md
+/TODO_A.md
+/docs/course-intro.pdf.pdf
+
+# written by pyreverse and `scripts/evaluate.py --fake` (README, "Tests and metrics")
+/classes_fitness.mmd
+/packages_fitness.mmd
+/docs/evaluation-fake.json

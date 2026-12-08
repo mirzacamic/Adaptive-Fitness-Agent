@@ -307,7 +307,7 @@ if plan is None:
 - Tools: `search_exercises(muscle_group)` returns only catalogue exercises that fit the user's equipment and are not excluded. `get_recent_feedback()` returns recent history. Build them per request as closures.
 - The system prompt says: one session per training day; without targets, full-body sessions up to 3 training days and alternating upper-body and lower-body sessions from 4, about 20, 25 or 30 sets per session for beginner, intermediate or advanced users, at most 10 exercises, the main compound exercises first; follow every target exactly; give each replaced exercise one substitute and add nothing else; 1 to 6 sets and 1 to 30 reps (the Gemini package drops these limits from the schema); the same sets and reps wherever an exercise occurs; fix the stated rejection.
 - Provider: Gemini through `langchain-google-genai`. `LLM_MODEL` and `GOOGLE_API_KEY` are environment variables; nothing loads `.env`. Never commit the key. Under `streamlit run`, the values in `.streamlit/secrets.toml` (git-ignored; template `.streamlit/secrets.toml.example`) become environment variables.
-- Decided in step 5: the model is built with `init_chat_model` and handed to `create_agent`, so the client makes the call and one retry (`max_retries=2`: this library counts the first call as an attempt) with a 60-second timeout, and thinks at level `low` (Gemini 3.5 Flash-Lite's default, minimal, can end tool use too early). By default a rate limit blocks for about 34 seconds per attempt, up to 6 attempts. Tests pass a stand-in agent through the optional constructor argument `make_agent`.
+- Decided while building this adapter: the model is built with `init_chat_model` and handed to `create_agent`, so the client makes the call and one retry (`max_retries=2`: this library counts the first call as an attempt) with a 60-second timeout, and thinks at level `low` (Gemini 3.5 Flash-Lite's default, minimal, can end tool use too early). By default a rate limit blocks for about 34 seconds per attempt, up to 6 attempts. Tests pass a stand-in agent through the optional constructor argument `make_agent`.
 
 **`FakePlanGenerator(catalogue)`** implements the same interface deterministically from the catalogue, honours targets and exclusions, creates exactly `days_per_week` sessions, and passes all checks. Its first plan has the structure the prompt asks for: every session fills a template of muscle groups (full body, upper body or lower body), the most important first, with the user's own equipment before bodyweight exercises, until the next exercise would exceed the sets for the user's experience. The goal sets the dose (strength 5×5, muscle 3×10, endurance 2×15); bodyweight exercises cannot get heavier, so strength gives them 3×10. Later plans keep every exercise on its days and put a substitute wherever the replaced exercise was. It raises `GenerationFailed` if no suitable exercise is left. `PLAN_GENERATOR` selects the generator: `fake` (the default) or `langchain`, so tests and examiners need no API key. Do not substitute LangChain's `FakeMessagesListChatModel`: it raises `NotImplementedError` inside `create_agent`.
 
@@ -409,29 +409,4 @@ Report measured values only. Never estimate or invent a result.
 | Own: first-try adaptation adherence | same script: 10 scripted feedback cases; share where attempt 1 passes `TargetCheck` on its own | report |
 | Own: what the check chain adds | same script: share accepted within 3 attempts, compared with attempt 1; rejections per check | report |
 
-The step 1 code, with no policy or service logic yet, already measures 84 % here. Read coverage together with the count of patched tests.
-
-## 13. Build order
-
-1. Packages, models, ports, `PlanCheck` base, `AdaptationPolicy`, `TrainingService` and `bootstrap` signatures and `PlanRejected` (bodies raise `NotImplementedError`), `ExerciseCatalogue` with `get(id)`, `available(equipment)` and `equipment_options()`, a `catalogue.json` with 5 sample exercises, import-linter config, `constraints.txt`, `.gitignore`, a smoke test file (pytest fails a CI job if it finds no tests), CI with `lint-imports` and `pytest`. **Stop for human review.**
-2. Strategies, policy, checks, catalogue (about 30 exercises), with unit tests.
-3. Service, fake generator, SQLite repository, integration test of onboarding → feedback → new plan.
-4. Streamlit UI.
-5. LangChain generator. Unit-test it by replacing the agent with a stub; run the real model manually.
-6. README, generated diagrams, evaluation script.
-
-**Parallel work after step 1 is merged.** Person A: step 2 and `TrainingService`. Person B: fake generator, SQLite repository, `bootstrap.py`, UI, then the LangChain generator. Only B edits `bootstrap.py`. Integrate together.
-
-Keep `AI_USAGE.md` current after every step: date, tool, model, use case, what it produced, what a human changed.
-
-## 14. Definition of done
-
-- [x] Fresh clone runs in fake mode by following the README (7.12.2026: Linux, Python 3.13, clean environment)
-- [x] Real LLM mode works end to end (7.12.2026: `gemini-3.5-flash-lite`, 8 feedback rounds in the app and `scripts/evaluate.py`)
-- [ ] Tests and `lint-imports` pass in CI (every pull request passed; the last push to `main` hit a GitHub Actions outage on 7.12.2026: tick after the next green run)
-- [x] Class and sequence diagrams match the code (`docs/diagrams.md`; the sequence diagram checked again on 7.12.2026)
-- [x] Patterns and their use cases are written down in the README
-- [x] All metrics measured and reported (README, Metrics: the five of the course and three own)
-- [x] Libraries and other foreign resources listed (README, Foreign resources)
-- [ ] AI usage documented and an AI Usage Card added to the repository (`AI_USAGE.md` is current; the card is open)
-- [ ] Both authors can explain every pattern without notes
+Coverage alone says little: the first skeleton, with no policy or service logic yet, already measured 84 %. Read it together with the count of patched tests.
