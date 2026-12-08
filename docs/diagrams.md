@@ -1,7 +1,91 @@
-# Diagrams generated from the code
+# UML diagrams
 
-The documentation metric (ARCHITECTURE.md §12): generate the class diagrams from the code and compare them with
-the designed ones in [ARCHITECTURE.md §10](../ARCHITECTURE.md#10-design). Goal: no unexplained difference.
+First the designed class and sequence diagrams of [ARCHITECTURE.md §10](../ARCHITECTURE.md#10-design) ("§10"
+below), then the class and package diagrams generated from the code, compared with them.
+
+## Classes, designed
+
+```mermaid
+classDiagram
+    class TrainingService
+    class AdaptationPolicy
+    class PlanGenerator { <<interface>> }
+    class TrainingRepository { <<interface>> }
+    class AdaptationStrategy { <<interface>> }
+    class PlanCheck { <<abstract>> }
+
+    TrainingService --> PlanGenerator
+    TrainingService --> TrainingRepository
+    TrainingService --> AdaptationPolicy
+    TrainingService --> PlanCheck
+    AdaptationPolicy o-- AdaptationStrategy
+    PlanCheck --> PlanCheck : next
+
+    PlanGenerator <|.. LangChainPlanGenerator
+    PlanGenerator <|.. FakePlanGenerator
+    TrainingRepository <|.. SqliteRepository
+    AdaptationStrategy <|.. Replace
+    AdaptationStrategy <|.. Deload
+    AdaptationStrategy <|.. Progress
+    AdaptationStrategy <|.. Hold
+    PlanCheck <|-- KnownExerciseCheck
+    PlanCheck <|-- EquipmentCheck
+    PlanCheck <|-- TargetCheck
+    PlanCheck <|-- SessionCountCheck
+    KnownExerciseCheck --> ExerciseCatalogue
+    EquipmentCheck --> ExerciseCatalogue
+    FakePlanGenerator --> ExerciseCatalogue
+    LangChainPlanGenerator --> ExerciseCatalogue
+    LangChainPlanGenerator --> TrainingRepository
+```
+
+`-->` holds a reference to, `o--` holds a list of, `<|..` implements the interface, `<|--` inherits from the
+abstract class. The data types in `domain/models.py` and the exceptions are left out.
+
+## One round of feedback, designed
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI
+    participant Service as TrainingService
+    participant Repo as TrainingRepository
+    participant Policy as AdaptationPolicy
+    participant Gen as PlanGenerator
+    participant Checks as PlanCheck chain
+
+    User->>UI: submit feedback
+    UI->>Service: submit_feedback(items)
+    Service->>Repo: load_profile, latest_plan, add_feedback, all_feedback
+    Service->>Policy: targets(plan, items)
+    Policy-->>Service: targets
+    loop up to 3 attempts, until checks pass
+        Service->>Gen: generate(request)
+        alt plan delivered
+            Gen-->>Service: plan
+            Service->>Checks: run(plan, request)
+            Checks-->>Service: violation or none
+        else no plan
+            Gen-->>Service: GenerationFailed
+        end
+        opt violation or GenerationFailed
+            Service->>Service: next request carries the reason (rejection)
+        end
+    end
+    alt checks passed
+        Service->>Repo: save_plan(plan)
+        Service-->>UI: new plan
+    else all attempts failed
+        Service-->>UI: PlanRejected, old plan kept
+    end
+```
+
+Onboarding runs the same loop, without feedback and targets.
+
+## Comparison with the code
+
+The documentation metric (ARCHITECTURE.md §12; all metrics in [metrics.md](metrics.md)): generate the class
+diagrams from the code and compare them with the designed ones. Goal: no unexplained difference.
 
 Generated on 7.12.2026 from `src/` as of commit `cb6508a`, with pylint 4.1.5:
 

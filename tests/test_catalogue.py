@@ -1,6 +1,6 @@
 """A3: the exercise list in catalogue.json.
 
-The names were agreed in TODO_A.md (A0). Every muscle group keeps two exercises without equipment, so a
+The names were fixed before the list was written (task A0). Every muscle group keeps two exercises without equipment, so a
 painful exercise can always be replaced, whatever the user owns.
 """
 
